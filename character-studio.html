@@ -196,6 +196,7 @@ body{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 4
  root.add(new THREE.Points(geo,material));
  const names=['A U R A','N Y X','L Y R A','M I R A','E L A R A','V4 ORIGINAL'],palette=[0x69dcff,0x4a9dff,0x8eeaff,0x8ce9ff,0x66cfff,0x9af5ff];
  let identity=0,morph=1,speaking=false,listening=false;
+ let humanTargets=new Float32Array(targets),currentForm='human',currentMood='neutral';
  const rand=(a,b)=>a+Math.random()*(b-a),put=(a,i,x,y,z)=>{a[i*3]=x;a[i*3+1]=y;a[i*3+2]=z};
  function ellipsoid(cx,cy,cz,rx,ry,rz){let u=Math.random()*Math.PI*2,v=Math.acos(rand(-1,1));return[cx+rx*Math.sin(v)*Math.cos(u),cy+ry*Math.cos(v),cz+rz*Math.sin(v)*Math.sin(u)]}
  function make(id){
@@ -343,8 +344,8 @@ body{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 4
   geo.attributes.color.needsUpdate=true;
   document.getElementById('who').textContent='V4 ORIGINAL';
  }
- let previous=new Float32Array(count*3);make(0);positions.set(targets);previous.set(targets);geo.attributes.position.needsUpdate=true;
- function select(id){if(id===identity)return;previous.set(positions);identity=id;const useV4=(id===5);faceModel.visible=!useV4;v4CharacterModel.visible=useV4;if(useV4)makeV4();else make(id);morph=0}
+ let previous=new Float32Array(count*3);make(0);humanTargets.set(targets);positions.set(targets);previous.set(targets);geo.attributes.position.needsUpdate=true;
+ function select(id){if(id===identity)return;previous.set(positions);identity=id;const useV4=(id===5);faceModel.visible=!useV4;v4CharacterModel.visible=useV4;if(useV4)makeV4();else make(id);humanTargets.set(targets);if(currentForm==='signal')makeSignalTargets();morph=0}
  function resize(){let w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();let mobile=w<600;camera.position.z=mobile?7.5:7.8;root.scale.setScalar(mobile?1.13:1.04)}
  addEventListener('resize',resize);resize();
  const bars=document.getElementById('bars');for(let i=0;i<9;i++){let e=document.createElement('i');e.style.animationDelay=(i*.06)+'s';bars.appendChild(e)}
@@ -365,7 +366,9 @@ body{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 4
   setAudioLevel(level){applyMouth(level)},
   setViseme(name,intensity=1){manualViseme=String(name||'sil').toLowerCase();manualAmount=clamp(intensity);ttsLevel=Math.max(ttsLevel,manualAmount*.72)},
   setSpeaking(active){speaking=!!active;if(!speaking){ttsLevel=0;manualAmount=0;manualViseme='sil'}},
-  setListening(active){listening=!!active;document.getElementById('state').textContent=listening?'LISTENING':'PRILINA IS STANDING BY';},
+  setListening(active){setAgentState(active?'listening':'idle',currentMood);},
+  setMood(mood){applyMood(mood);},
+  setAgentState(state,mood){setAgentState(state,mood);},
   setMode(mode){setMode(mode)},
   connectAudioElement(el){
    try{if(!audioContext)audioContext=new (window.AudioContext||window.webkitAudioContext)();if(!el.__prilinaSource)el.__prilinaSource=audioContext.createMediaElementSource(el);analyser=audioContext.createAnalyser();analyser.fftSize=256;el.__prilinaSource.connect(analyser);analyser.connect(audioContext.destination);audioData=new Uint8Array(analyser.frequencyBinCount);audioContext.resume();speaking=true;return true}catch(e){console.warn('Prilina audio analyser connection failed',e);return false}
@@ -374,12 +377,41 @@ body{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 4
  };
  window.dispatchEvent(new CustomEvent('prilina-avatar-ready'));
  function setMode(mode){
-  const m=String(mode||'new').toLowerCase(),themes={new:{hex:'#56eaff',rgb:'86,234,255',color:0x56eaff},classic:{hex:'#d6b7ff',rgb:'214,183,255',color:0xd6b7ff},voice:{hex:'#62ffb8',rgb:'98,255,184',color:0x62ffb8},listening:{hex:'#ffc66d',rgb:'255,198,109',color:0xffc66d}};
+  const m=String(mode||'new').toLowerCase(),themes={new:{hex:'#56eaff',rgb:'86,234,255',color:0x56eaff},classic:{hex:'#d6b7ff',rgb:'214,183,255',color:0xd6b7ff},voice:{hex:'#62ffb8',rgb:'98,255,184',color:0x62ffb8},listening:{hex:'#ffc66d',rgb:'255,198,109',color:0xffc66d},happy:{hex:'#ffca58',rgb:'255,202,88',color:0xffca58},sad:{hex:'#629bff',rgb:'98,155,255',color:0x629bff},angry:{hex:'#ff536d',rgb:'255,83,109',color:0xff536d},calm:{hex:'#67e6bd',rgb:'103,230,189',color:0x67e6bd},curious:{hex:'#bd83ff',rgb:'189,131,255',color:0xbd83ff},love:{hex:'#ff83c8',rgb:'255,131,200',color:0xff83c8},neutral:{hex:'#56eaff',rgb:'86,234,255',color:0x56eaff}};
   const t=themes[m]||themes.new;document.documentElement.style.setProperty('--mode',t.hex);document.documentElement.style.setProperty('--mode-rgb',t.rgb);
   hairMat.color.setHex(t.color);skinMat.emissive.setHex(t.color);v4HairMat.color.setHex(t.color);v4SkinMat.emissive.setHex(t.color);const tint=new THREE.Color(t.color);for(let i=0;i<colors.length;i+=3){const lum=Math.max(.28,(colors[i]+colors[i+1]+colors[i+2])/3);colors[i]=tint.r*lum*1.55;colors[i+1]=tint.g*lum*1.55;colors[i+2]=tint.b*lum*1.55;}geo.attributes.color.needsUpdate=true;document.getElementById('state').textContent=m.toUpperCase()+' MODE';
   return m;
  }
- function setVisemePose(){
+function makeSignalTargets(){
+  for(let i=0;i<count;i++){
+   const t=i/count,band=i%5,angle=t*Math.PI*2*18+band*.16;
+   const pulse=.72+.20*Math.sin(angle*2.7)+.08*Math.sin(angle*7.1);
+   const radius=1.02+pulse*.22+band*.025;
+   const y=(t-.5)*2.55;
+   put(targets,i,Math.cos(angle)*radius*.72,y,Math.sin(angle)*radius*.38);
+  }
+ }
+ function applyForm(form){
+  const next=form==='signal'?'signal':'human';if(next===currentForm)return;
+  previous.set(positions);currentForm=next;
+  if(next==='signal')makeSignalTargets();else targets.set(humanTargets);
+  morph=0;document.querySelector('.visual').classList.toggle('signal-mode',next==='signal');
+ }
+ function applyMood(mood){
+  const aliases={joy:'happy',happiness:'happy',sadness:'sad',anger:'angry',peaceful:'calm',interested:'curious',affection:'love'};
+  currentMood=aliases[String(mood||'neutral').toLowerCase()]||String(mood||'neutral').toLowerCase();
+  if(!['happy','sad','angry','calm','curious','love','neutral'].includes(currentMood))currentMood='neutral';
+  setMode(currentMood);
+ }
+ function setAgentState(state,mood){
+  const st=String(state||'idle').toLowerCase();if(mood)applyMood(mood);
+  if(['listening','listen','input'].includes(st)){listening=true;speaking=false;applyForm('signal');setMode(currentMood==='neutral'?'listening':currentMood);document.getElementById('state').textContent='LISTENING · VOCAL SIGNAL FORM';}
+  else if(['speaking','speak','output'].includes(st)){listening=false;speaking=true;applyForm('human');setMode(currentMood);document.getElementById('state').textContent='SPEAKING · HUMAN FORM';}
+  else{listening=false;speaking=false;applyForm('human');setMode(currentMood);document.getElementById('state').textContent='PRILINA · STANDBY';}
+ }
+ window.addEventListener('prilina-agent-state',e=>{const d=e.detail||{};setAgentState(d.state,d.mood)});
+ window.addEventListener('message',e=>{const d=e.data;if(d&&d.type==='prilina-agent-state')setAgentState(d.state,d.mood)});
+  function setVisemePose(){
   let open=clamp(ttsLevel*.58);
   const v=manualViseme;
   if(v==='aa'||v==='a'||v==='ah')open=Math.max(open,.78*manualAmount);
@@ -393,7 +425,7 @@ body{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 4
  modeNew.onclick=()=>{modeNew.classList.add('active');modeClassic.classList.remove('active');setMode('new');select((identity+1)%6)};
  modeClassic.onclick=()=>{modeClassic.classList.add('active');modeNew.classList.remove('active');setMode('classic')};
  document.getElementById('mic').onclick=()=>{listening=!listening;speaking=false;setMode(listening?'listening':'new');document.getElementById('state').textContent=listening?'LISTENING FOR YOUR VOICE':'PRILINA IS STANDING BY'};
- document.getElementById('power').onclick=()=>{window.PrilinaHologram.stop();setMode('new');document.getElementById('state').textContent='HOLOGRAM LINK STANDBY'};
+ document.getElementById('power').onclick=()=>{window.PrilinaHologram.stop();setAgentState('idle','neutral');document.getElementById('state').textContent='HOLOGRAM LINK STANDBY'};
  function frame(now){requestAnimationFrame(frame);let t=now*.001;if(morph<1)morph=Math.min(1,morph+.022);
   if(analyser&&audioData){analyser.getByteTimeDomainData(audioData);let sum=0;for(let i=0;i<audioData.length;i++){let q=(audioData[i]-128)/128;sum+=q*q}ttsLevel=clamp(Math.sqrt(sum/audioData.length)*5);if(ttsLevel>.025)speaking=true;else if(ttsLevel<.012)speaking=false}
   else if(!speaking)ttsLevel*=.82;
