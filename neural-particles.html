@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#030711">
+<title>PRILINA — Neural Particle Hologram</title>
+<style>
+:root{--ice:#eaffff;--cyan:#7cefff;--blue:#4b8dff;--violet:#c29cff}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#030711;color:var(--ice);font-family:Inter,system-ui,sans-serif}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% 40%,#102746 0%,#071326 42%,#02050d 82%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(#9cecff0a 1px,transparent 1px),linear-gradient(90deg,#9cecff0a 1px,transparent 1px);background-size:42px 42px;mask-image:radial-gradient(ellipse,#000,transparent 78%)}
+header{height:68px;padding:0 clamp(18px,5vw,64px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #9cecff22;letter-spacing:.2em;font-size:11px}
+.brand{font-weight:800;color:#c9fbff;text-shadow:0 0 18px #72eaff}.online{color:#a5ffd9}.online:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#72ffc6;box-shadow:0 0 12px #72ffc6;margin-right:9px}
+main{width:min(1180px,96vw);margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:center;min-height:calc(100vh - 68px);padding:22px 0}
+.visual{position:relative;min-height:760px;display:grid;place-items:center;overflow:hidden}
+canvas{width:100%;height:740px;display:block;position:relative;z-index:2}
+.orbit{position:absolute;width:min(72%,610px);aspect-ratio:1;border:1px solid #91edff35;border-radius:50%;box-shadow:0 0 70px #3daeff15,inset 0 0 60px #3daeff12;animation:rotate 34s linear infinite}
+.orbit:before,.orbit:after{content:"";position:absolute;inset:9%;border:1px dotted #9cecff55;border-radius:50%}.orbit:after{inset:20%;border-style:solid;border-color:#c29cff33;animation:rotate 25s linear infinite reverse}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.hud{position:absolute;z-index:3;color:#a8eefa;font:9px ui-monospace,monospace;letter-spacing:.16em;opacity:.7}.hud.one{top:7%;left:4%}.hud.two{right:4%;bottom:9%;text-align:right}
+.panel{border:1px solid #8deaff40;background:linear-gradient(145deg,#091a30df,#050c19e8);padding:23px;box-shadow:0 0 45px #398dff18;backdrop-filter:blur(16px)}
+.kicker{font:10px ui-monospace,monospace;letter-spacing:.2em;color:#8cefff}
+h1{font-size:clamp(34px,4vw,48px);line-height:.98;letter-spacing:-.05em;margin:14px 0}h1 span{color:#9df6ff;text-shadow:0 0 22px #6beaff}
+p{font-size:13px;line-height:1.7;color:#a8c5d8}
+.stat{display:flex;justify-content:space-between;border-bottom:1px solid #9cecff20;padding:11px 0;font:10px ui-monospace,monospace;color:#9dbbd0}.stat b{color:#a5f6ff;font-weight:500}
+label{display:block;margin:18px 0 8px;color:#9cefff;font:9px ui-monospace,monospace;letter-spacing:.16em}
+textarea{width:100%;min-height:88px;background:#020916;color:#eaffff;border:1px solid #75ddff55;padding:11px;font:14px/1.5 system-ui;resize:vertical;outline:none}
+textarea:focus{border-color:#bafaff;box-shadow:0 0 15px #7cefff22}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{border:1px solid #8cefff;background:#8cefff12;color:#cfffff;padding:12px 8px;margin-top:10px;font-size:10px;font-weight:700;letter-spacing:.13em;cursor:pointer}
+button:hover{background:#8cefff2b;box-shadow:0 0 18px #72eaff55}
+#status{min-height:34px;font:10px/1.5 ui-monospace,monospace;color:#90b9cb;margin:10px 0 0}
+footer{font:9px/1.8 ui-monospace,monospace;color:#64869e;letter-spacing:.13em;margin-top:18px}
+@media(max-width:780px){main{grid-template-columns:1fr;padding:8px 0 24px;gap:0}.visual{min-height:620px}canvas{height:620px}.orbit{width:85%}.panel{margin:0 10px}.online{font-size:9px}header{height:58px}}
+</style>
+</head>
+<body>
+<header><div class="brand">PRILINA <span style="color:#c29cff">/</span> NEURAL</div><div class="online">PARTICLE FIELD ONLINE</div></header>
+<main>
+<section class="visual" aria-label="Neural particle hologram avatar">
+<div class="orbit"></div><div class="hud one">NEURAL FORMATION // 01<br>LIGHT PARTICLES: ACTIVE</div><div class="hud two">HOLOGRAPHIC CORE<br>SYNC: <span id="sync">IDLE</span></div>
+<canvas id="scene" aria-label="A female hologram formed from tiny glowing particles"></canvas>
+</section>
+<aside class="panel">
+<div class="kicker">PROJECT // PRILINA-02</div>
+<h1>NEURAL<br><span>PARTICLE</span></h1>
+<p>একটি জীবন্ত নিউরাল হোলোগ্রাম—মুখ, চুল ও শরীর অসংখ্য ক্ষুদ্র আলোককণা ও আলোর সুতো দিয়ে গঠিত। পেছনে ভেসে বেড়ায় গোলাপের পাপড়ির মতো আলোককণা।</p>
+<div class="stat"><span>AVATAR FORM</span><b>PARTICLE CLOUD</b></div>
+<div class="stat"><span>LIGHT PALETTE</span><b>ICE / CYAN / VIOLET</b></div>
+<div class="stat"><span>BACKGROUND</span><b>FLOATING PETALS</b></div>
+<label for="words">SPEAK WITH PRILINA // LIP MOTION</label>
+<textarea id="words" lang="bn">হ্যালো! আমি প্রিলিনা। আলোর কণা দিয়ে তৈরি আমার নতুন রূপে তোমাকে স্বাগতম।</textarea>
+<div class="actions"><button id="speak">▶ SPEAK</button><button id="stop">■ STOP</button></div>
+<p id="status" aria-live="polite">লেখা দিয়ে Speak চাপো। ডিভাইসের উপলব্ধ ভয়েস ব্যবহার হবে।</p>
+<footer>PARTICLE-BASED AVATAR EXPERIENCE<br>BUILD 02.00 // EXPERIMENTAL</footer>
+</aside>
+</main>
+<script>
+const canvas=document.getElementById('scene'),ctx=canvas.getContext('2d');
+const off=document.createElement('canvas'),ox=off.getContext('2d');
+let W=520,H=700,points=[],petals=[],speaking=false,talk=0,raf;
+function pathShape(){
+ off.width=W;off.height=H;ox.clearRect(0,0,W,H);ox.fillStyle='#fff';ox.strokeStyle='#fff';ox.lineCap='round';ox.lineJoin='round';
+ // Hair silhouette, head and neck; all become individual light points.
+ ox.beginPath();ox.moveTo(155,235);ox.bezierCurveTo(105,105,175,45,264,66);ox.bezierCurveTo(365,66,405,162,365,302);ox.bezierCurveTo(353,365,390,414,423,470);ox.bezierCurveTo(355,440,325,405,315,365);ox.bezierCurveTo(285,399,220,405,183,367);ox.bezierCurveTo(160,414,123,445,83,466);ox.bezierCurveTo(125,390,115,330,135,280);ox.closePath();ox.fill();
+ // Face luminous interior
+ ox.beginPath();ox.moveTo(160,185);ox.quadraticCurveTo(175,120,265,119);ox.quadraticCurveTo(350,125,351,225);ox.quadraticCurveTo(355,330,265,365);ox.quadraticCurveTo(174,345,160,255);ox.closePath();ox.fill();
+ // neck and shoulders
+ ox.beginPath();ox.moveTo(218,350);ox.lineTo(215,425);ox.quadraticCurveTo(125,425,75,520);ox.quadraticCurveTo(260,600,445,520);ox.quadraticCurveTo(390,425,310,425);ox.lineTo(307,350);ox.closePath();ox.fill();
+ // face details as particle paths
+ ox.lineWidth=5;
+ ox.beginPath();ox.moveTo(183,235);ox.quadraticCurveTo(215,214,243,235);ox.moveTo(282,235);ox.quadraticCurveTo(315,214,342,235);ox.stroke();
+ ox.beginPath();ox.moveTo(191,249);ox.quadraticCurveTo(213,263,236,249);ox.moveTo(289,249);ox.quadraticCurveTo(313,263,334,249);ox.stroke();
+ ox.beginPath();ox.moveTo(265,245);ox.lineTo(251,294);ox.quadraticCurveTo(264,305,278,294);ox.stroke();
+ ox.beginPath();ox.moveTo(225,323);ox.quadraticCurveTo(265,340,305,323);ox.stroke();
+ // Hair strands
+ ox.lineWidth=3;for(let i=0;i<12;i++){ox.beginPath();ox.moveTo(155+i*16,180);ox.bezierCurveTo(115+i*10,280,155+i*9,350,120+i*13,420);ox.stroke();}
+ const data=ox.getImageData(0,0,W,H).data;points=[];
+ for(let y=0;y<H;y+=4)for(let x=0;x<W;x+=4){const a=data[(y*W+x)*4+3];if(a>100)points.push({x:x+(Math.random()-.5)*2,y:y+(Math.random()-.5)*2,phase:Math.random()*6.28,size:.45+Math.random()*1.15,tint:Math.random()});}
+}
+function resize(){const dpr=Math.min(devicePixelRatio||1,2),r=canvas.getBoundingClientRect();canvas.width=Math.floor(r.width*dpr);canvas.height=Math.floor(r.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);W=520;H=700;pathShape();petals=Array.from({length:70},()=>({x:Math.random()*520,y:Math.random()*700,vx:(Math.random()-.5)*.35,vy:-.15-Math.random()*.45,r:2+Math.random()*5,a:Math.random()*6.28,spin:(Math.random()-.5)*.018,alpha:.18+Math.random()*.55}));}
+function draw(t){const cw=canvas.clientWidth,ch=canvas.clientHeight,s=Math.min(cw/W,ch/H),dx=(cw-W*s)/2,dy=(ch-H*s)/2;ctx.clearRect(0,0,cw,ch);ctx.save();ctx.translate(dx,dy);ctx.scale(s,s);
+ // faint neural threads between nearby particles
+ for(let i=0;i<points.length;i+=3){const p=points[i],q=points[(i+17)%points.length];if(Math.hypot(p.x-q.x,p.y-q.y)<28){ctx.strokeStyle='rgba(113,226,255,.08)';ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}}
+ for(const p of points){const pulse=.55+.45*Math.sin(t*.0018+p.phase);const drift=Math.sin(t*.0007+p.phase)*1.4;const hue=p.tint>.82?'#d9baff':p.tint>.48?'#eaffff':'#75eaff';ctx.globalAlpha=.38+pulse*.62;ctx.fillStyle=hue;ctx.shadowColor=hue;ctx.shadowBlur=3+pulse*5;ctx.beginPath();ctx.arc(p.x+drift,p.y,p.size*(.7+pulse*.5),0,Math.PI*2);ctx.fill();}
+ ctx.shadowBlur=0;ctx.globalAlpha=1;
+ // Petal-like light motes floating around the avatar
+ for(const p of petals){p.y+=p.vy;p.x+=p.vx+Math.sin(t*.0008+p.a)*.18;p.a+=p.spin;if(p.y< -15){p.y=715;p.x=Math.random()*520;}
+ ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.globalAlpha=p.alpha;ctx.fillStyle='#c8faff';ctx.shadowColor='#8befff';ctx.shadowBlur=12;ctx.beginPath();ctx.moveTo(0,-p.r*1.8);ctx.quadraticCurveTo(p.r*1.5,-p.r*.3,0,p.r*1.8);ctx.quadraticCurveTo(-p.r*1.5,-p.r*.3,0,-p.r*1.8);ctx.fill();ctx.restore();}
+ // expressive particle lips glow; opens/closes while speech is active
+ const open=speaking?(0.5+0.5*Math.abs(Math.sin(t*.018+talk))):0.12;
+ ctx.globalAlpha=.9;ctx.strokeStyle='#e6ffff';ctx.shadowColor='#7cefff';ctx.shadowBlur=13;ctx.lineWidth=2.5;
+ ctx.beginPath();ctx.moveTo(229,323);ctx.quadraticCurveTo(265,315-open*10,301,323);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(229,324);ctx.quadraticCurveTo(265,340+open*10,301,324);ctx.stroke();
+ ctx.restore();raf=requestAnimationFrame(draw);}
+resize();new ResizeObserver(resize).observe(canvas);raf=requestAnimationFrame(draw);
+const synth=window.speechSynthesis,words=document.getElementById('words'),status=document.getElementById('status');
+function stop(){if(synth)synth.cancel();speaking=false;document.getElementById('sync').textContent='IDLE';status.textContent='কথা বলা বন্ধ হয়েছে।';}
+document.getElementById('speak').onclick=()=>{const value=words.value.trim();if(!value){status.textContent='আগে কিছু লিখো।';return;}if(!synth){status.textContent='এই ব্রাউজারে speech সমর্থিত নয়।';return;}synth.cancel();const u=new SpeechSynthesisUtterance(value),bn=/[\u0980-\u09FF]/.test(value),lang=bn?'bn-BD':'en-US',voices=synth.getVoices(),v=voices.find(x=>x.lang.toLowerCase().startsWith(lang.toLowerCase()))||voices.find(x=>x.lang.toLowerCase().startsWith(bn?'bn':'en'));u.lang=v?v.lang:lang;if(v)u.voice=v;u.rate=.9;u.pitch=1.08;u.onstart=()=>{speaking=true;document.getElementById('sync').textContent='ACTIVE';status.textContent='Prilina is speaking…';};u.onboundary=e=>{talk=(e.charIndex||0)*.13;};u.onend=()=>{speaking=false;document.getElementById('sync').textContent='IDLE';status.textContent='কথা বলা শেষ।';};u.onerror=()=>{speaking=false;document.getElementById('sync').textContent='IDLE';status.textContent='Voice চালু হয়নি—ডিভাইসের voice settings দেখো।';};synth.speak(u);};
+document.getElementById('stop').onclick=stop;window.addEventListener('pagehide',()=>{if(synth)synth.cancel();});
+</script>
+</body></html>
