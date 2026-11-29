@@ -32,6 +32,17 @@ button:hover{background:#8cefff2b;box-shadow:0 0 18px #72eaff55}
 #status{min-height:34px;font:10px/1.5 ui-monospace,monospace;color:#90b9cb;margin:10px 0 0}
 footer{font:9px/1.8 ui-monospace,monospace;color:#64869e;letter-spacing:.13em;margin-top:18px}
 @media(max-width:780px){main{grid-template-columns:1fr;padding:8px 0 24px;gap:0}.visual{min-height:620px}canvas{height:620px}.orbit{width:85%}.panel{margin:0 10px}.online{font-size:9px}header{height:58px}}
+
+/* neural voice orb */
+.voice-orb{width:116px;height:116px;margin:16px auto 12px;position:relative;border-radius:50%;display:grid;place-items:center}
+.voice-orb:before,.voice-orb:after{content:"";position:absolute;inset:4px;border:1px solid #9cefff99;border-radius:50%;box-shadow:0 0 22px #72eaff44,inset 0 0 18px #72eaff22;animation:orbPulse 3s ease-in-out infinite}
+.voice-orb:after{inset:15px;border-style:dashed;border-color:#c29cff99;animation:orbSpin 12s linear infinite}
+.orb-core{width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 38% 30%,#fff 0,#aaf8ff 12%,#4aaeff 40%,#172d68 75%,#080d22 100%);box-shadow:0 0 18px #8defff,0 0 44px #4b8dff88;animation:coreBeat 2.4s ease-in-out infinite}
+.voice-orb.active .orb-core{animation:coreBeat .42s ease-in-out infinite}
+.voice-orb.active:before{animation:orbPulse .65s ease-in-out infinite}
+@keyframes orbPulse{50%{transform:scale(1.08);opacity:.55}}@keyframes orbSpin{to{transform:rotate(360deg)}}@keyframes coreBeat{50%{transform:scale(1.12);filter:brightness(1.4)}}
+.orb-label{text-align:center;color:#8defff;font:9px ui-monospace,monospace;letter-spacing:.18em;margin-top:-4px}
+@media(max-width:780px){.voice-orb{width:100px;height:100px;margin:12px auto}}
 </style>
 </head>
 <body>
@@ -48,6 +59,7 @@ footer{font:9px/1.8 ui-monospace,monospace;color:#64869e;letter-spacing:.13em;ma
 <div class="stat"><span>AVATAR FORM</span><b>PARTICLE CLOUD</b></div>
 <div class="stat"><span>LIGHT PALETTE</span><b>ICE / CYAN / VIOLET</b></div>
 <div class="stat"><span>BACKGROUND</span><b>FLOATING PETALS</b></div>
+<div class="voice-orb" id="voiceOrb" aria-label="Neural voice visualizer"><div class="orb-core"></div></div><div class="orb-label">NEURAL VOICE CORE</div>
 <label for="words">SPEAK WITH PRILINA // LIP MOTION</label>
 <textarea id="words" lang="bn">হ্যালো! আমি প্রিলিনা। আলোর কণা দিয়ে তৈরি আমার নতুন রূপে তোমাকে স্বাগতম।</textarea>
 <div class="actions"><button id="speak">▶ SPEAK</button><button id="stop">■ STOP</button></div>
@@ -60,43 +72,25 @@ const canvas=document.getElementById('scene'),ctx=canvas.getContext('2d');
 const off=document.createElement('canvas'),ox=off.getContext('2d');
 let W=520,H=700,points=[],petals=[],speaking=false,talk=0,raf;
 function pathShape(){
- off.width=W;off.height=H;ox.clearRect(0,0,W,H);ox.fillStyle='#fff';ox.strokeStyle='#fff';ox.lineCap='round';ox.lineJoin='round';
- // Hair silhouette, head and neck; all become individual light points.
- ox.beginPath();ox.moveTo(155,235);ox.bezierCurveTo(105,105,175,45,264,66);ox.bezierCurveTo(365,66,405,162,365,302);ox.bezierCurveTo(353,365,390,414,423,470);ox.bezierCurveTo(355,440,325,405,315,365);ox.bezierCurveTo(285,399,220,405,183,367);ox.bezierCurveTo(160,414,123,445,83,466);ox.bezierCurveTo(125,390,115,330,135,280);ox.closePath();ox.fill();
- // Face luminous interior
- ox.beginPath();ox.moveTo(160,185);ox.quadraticCurveTo(175,120,265,119);ox.quadraticCurveTo(350,125,351,225);ox.quadraticCurveTo(355,330,265,365);ox.quadraticCurveTo(174,345,160,255);ox.closePath();ox.fill();
- // neck and shoulders
- ox.beginPath();ox.moveTo(218,350);ox.lineTo(215,425);ox.quadraticCurveTo(125,425,75,520);ox.quadraticCurveTo(260,600,445,520);ox.quadraticCurveTo(390,425,310,425);ox.lineTo(307,350);ox.closePath();ox.fill();
- // face details as particle paths
- ox.lineWidth=5;
- ox.beginPath();ox.moveTo(183,235);ox.quadraticCurveTo(215,214,243,235);ox.moveTo(282,235);ox.quadraticCurveTo(315,214,342,235);ox.stroke();
- ox.beginPath();ox.moveTo(191,249);ox.quadraticCurveTo(213,263,236,249);ox.moveTo(289,249);ox.quadraticCurveTo(313,263,334,249);ox.stroke();
- ox.beginPath();ox.moveTo(265,245);ox.lineTo(251,294);ox.quadraticCurveTo(264,305,278,294);ox.stroke();
- ox.beginPath();ox.moveTo(225,323);ox.quadraticCurveTo(265,340,305,323);ox.stroke();
- // Hair strands
- ox.lineWidth=3;for(let i=0;i<12;i++){ox.beginPath();ox.moveTo(155+i*16,180);ox.bezierCurveTo(115+i*10,280,155+i*9,350,120+i*13,420);ox.stroke();}
+ off.width=W;off.height=H;ox.clearRect(0,0,W,H);ox.strokeStyle='#fff';ox.fillStyle='#fff';ox.lineCap='round';ox.lineJoin='round';
+ // Distinct long hairstyle silhouette: crown, side locks and flowing shoulders.
+ ox.lineWidth=8;ox.beginPath();ox.moveTo(158,250);ox.bezierCurveTo(120,188,117,91,190,54);ox.bezierCurveTo(250,22,330,48,367,112);ox.bezierCurveTo(400,171,374,260,366,319);ox.bezierCurveTo(359,382,397,433,431,486);ox.bezierCurveTo(377,472,340,430,325,385);ox.stroke();
+ ox.beginPath();ox.moveTo(154,205);ox.bezierCurveTo(116,291,142,375,91,474);ox.bezierCurveTo(139,447,166,410,181,370);ox.stroke();
+ // Face outline, jaw and chin: intentionally left open so facial features read clearly.
+ ox.lineWidth=3.4;ox.beginPath();ox.moveTo(157,174);ox.bezierCurveTo(160,112,207,88,264,91);ox.bezierCurveTo(325,94,359,133,357,204);ox.lineTo(350,280);ox.bezierCurveTo(344,339,307,378,264,389);ox.bezierCurveTo(218,378,181,344,172,287);ox.closePath();ox.stroke();
+ // Hairline and visible strands framing the face.
+ ox.lineWidth=5;ox.beginPath();ox.moveTo(151,202);ox.bezierCurveTo(166,103,219,72,280,91);ox.bezierCurveTo(326,101,352,137,360,187);ox.stroke();
+ ox.lineWidth=2;for(let i=0;i<10;i++){ox.beginPath();ox.moveTo(160+i*8,151);ox.bezierCurveTo(130+i*5,246,165+i*4,325,124+i*9,421);ox.stroke();ox.beginPath();ox.moveTo(310+i*5,125);ox.bezierCurveTo(374+i*2,235,330+i*5,324,389+i*2,425);ox.stroke();}
+ // Neck and shoulders, clearly separated from face.
+ ox.lineWidth=4;ox.beginPath();ox.moveTo(222,371);ox.lineTo(218,430);ox.quadraticCurveTo(139,438,91,514);ox.quadraticCurveTo(264,590,438,514);ox.quadraticCurveTo(389,438,309,430);ox.lineTo(305,371);ox.stroke();
+ // Facial features: brows, eyes, nose, lips and cheek accents.
+ ox.lineWidth=3;ox.beginPath();ox.moveTo(183,222);ox.quadraticCurveTo(211,205,239,222);ox.moveTo(285,222);ox.quadraticCurveTo(313,205,341,222);ox.stroke();
+ ox.lineWidth=3.2;ox.beginPath();ox.moveTo(185,246);ox.quadraticCurveTo(211,264,238,246);ox.moveTo(286,246);ox.quadraticCurveTo(313,264,339,246);ox.stroke();
+ ox.lineWidth=2.2;ox.beginPath();ox.moveTo(262,242);ox.lineTo(250,292);ox.quadraticCurveTo(263,302,276,292);ox.stroke();
+ ox.lineWidth=3;ox.beginPath();ox.moveTo(225,329);ox.quadraticCurveTo(264,312,303,329);ox.quadraticCurveTo(265,353,225,329);ox.stroke();
+ ox.lineWidth=1.5;ox.beginPath();ox.moveTo(193,282);ox.quadraticCurveTo(207,290,222,284);ox.moveTo(306,284);ox.quadraticCurveTo(321,290,335,282);ox.stroke();
+ // Dotted face fill adds volume without obscuring the expression.
+ ox.fillStyle='rgba(255,255,255,.45)';ox.beginPath();ox.ellipse(263,249,83,126,0,0,Math.PI*2);ox.fill();
  const data=ox.getImageData(0,0,W,H).data;points=[];
- for(let y=0;y<H;y+=4)for(let x=0;x<W;x+=4){const a=data[(y*W+x)*4+3];if(a>100)points.push({x:x+(Math.random()-.5)*2,y:y+(Math.random()-.5)*2,phase:Math.random()*6.28,size:.45+Math.random()*1.15,tint:Math.random()});}
-}
-function resize(){const dpr=Math.min(devicePixelRatio||1,2),r=canvas.getBoundingClientRect();canvas.width=Math.floor(r.width*dpr);canvas.height=Math.floor(r.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);W=520;H=700;pathShape();petals=Array.from({length:70},()=>({x:Math.random()*520,y:Math.random()*700,vx:(Math.random()-.5)*.35,vy:-.15-Math.random()*.45,r:2+Math.random()*5,a:Math.random()*6.28,spin:(Math.random()-.5)*.018,alpha:.18+Math.random()*.55}));}
-function draw(t){const cw=canvas.clientWidth,ch=canvas.clientHeight,s=Math.min(cw/W,ch/H),dx=(cw-W*s)/2,dy=(ch-H*s)/2;ctx.clearRect(0,0,cw,ch);ctx.save();ctx.translate(dx,dy);ctx.scale(s,s);
- // faint neural threads between nearby particles
- for(let i=0;i<points.length;i+=3){const p=points[i],q=points[(i+17)%points.length];if(Math.hypot(p.x-q.x,p.y-q.y)<28){ctx.strokeStyle='rgba(113,226,255,.08)';ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}}
- for(const p of points){const pulse=.55+.45*Math.sin(t*.0018+p.phase);const drift=Math.sin(t*.0007+p.phase)*1.4;const hue=p.tint>.82?'#d9baff':p.tint>.48?'#eaffff':'#75eaff';ctx.globalAlpha=.38+pulse*.62;ctx.fillStyle=hue;ctx.shadowColor=hue;ctx.shadowBlur=3+pulse*5;ctx.beginPath();ctx.arc(p.x+drift,p.y,p.size*(.7+pulse*.5),0,Math.PI*2);ctx.fill();}
- ctx.shadowBlur=0;ctx.globalAlpha=1;
- // Petal-like light motes floating around the avatar
- for(const p of petals){p.y+=p.vy;p.x+=p.vx+Math.sin(t*.0008+p.a)*.18;p.a+=p.spin;if(p.y< -15){p.y=715;p.x=Math.random()*520;}
- ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.globalAlpha=p.alpha;ctx.fillStyle='#c8faff';ctx.shadowColor='#8befff';ctx.shadowBlur=12;ctx.beginPath();ctx.moveTo(0,-p.r*1.8);ctx.quadraticCurveTo(p.r*1.5,-p.r*.3,0,p.r*1.8);ctx.quadraticCurveTo(-p.r*1.5,-p.r*.3,0,-p.r*1.8);ctx.fill();ctx.restore();}
- // expressive particle lips glow; opens/closes while speech is active
- const open=speaking?(0.5+0.5*Math.abs(Math.sin(t*.018+talk))):0.12;
- ctx.globalAlpha=.9;ctx.strokeStyle='#e6ffff';ctx.shadowColor='#7cefff';ctx.shadowBlur=13;ctx.lineWidth=2.5;
- ctx.beginPath();ctx.moveTo(229,323);ctx.quadraticCurveTo(265,315-open*10,301,323);ctx.stroke();
- ctx.beginPath();ctx.moveTo(229,324);ctx.quadraticCurveTo(265,340+open*10,301,324);ctx.stroke();
- ctx.restore();raf=requestAnimationFrame(draw);}
-resize();new ResizeObserver(resize).observe(canvas);raf=requestAnimationFrame(draw);
-const synth=window.speechSynthesis,words=document.getElementById('words'),status=document.getElementById('status');
-function stop(){if(synth)synth.cancel();speaking=false;document.getElementById('sync').textContent='IDLE';status.textContent='কথা বলা বন্ধ হয়েছে।';}
-document.getElementById('speak').onclick=()=>{const value=words.value.trim();if(!value){status.textContent='আগে কিছু লিখো।';return;}if(!synth){status.textContent='এই ব্রাউজারে speech সমর্থিত নয়।';return;}synth.cancel();const u=new SpeechSynthesisUtterance(value),bn=/[\u0980-\u09FF]/.test(value),lang=bn?'bn-BD':'en-US',voices=synth.getVoices(),v=voices.find(x=>x.lang.toLowerCase().startsWith(lang.toLowerCase()))||voices.find(x=>x.lang.toLowerCase().startsWith(bn?'bn':'en'));u.lang=v?v.lang:lang;if(v)u.voice=v;u.rate=.9;u.pitch=1.08;u.onstart=()=>{speaking=true;document.getElementById('sync').textContent='ACTIVE';status.textContent='Prilina is speaking…';};u.onboundary=e=>{talk=(e.charIndex||0)*.13;};u.onend=()=>{speaking=false;document.getElementById('sync').textContent='IDLE';status.textContent='কথা বলা শেষ।';};u.onerror=()=>{speaking=false;document.getElementById('sync').textContent='IDLE';status.textContent='Voice চালু হয়নি—ডিভাইসের voice settings দেখো।';};synth.speak(u);};
-document.getElementById('stop').onclick=stop;window.addEventListener('pagehide',()=>{if(synth)synth.cancel();});
-</script>
-</body></html>
+ for(let y=0;y<H;y+=3)for(let x=0;x<W;x+=3){const a=data[(y*W+x)*4+3];if(a>70)points.push({x:x+(Math.random()-.5)*1.5,y:y+(Math.random()-.5)*1.5,phase:Math.random()*6.28,size:.55+Math.random()*1.25,tint:Math.random()});}
+}>
