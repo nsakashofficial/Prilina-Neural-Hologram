@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050b13">
+<title>PRILINA — Character Studio</title>
+<style>
+:root{--cyan:#8cefff;--accent:#79e9ff;--bg:#050a12}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 28%,#12283a,#050a12 65%,#02050a);color:#eafaff;font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}
+header{height:64px;padding:0 24px;border-bottom:1px solid #8cefff26;display:flex;align-items:center;justify-content:space-between;letter-spacing:.18em;font-size:11px}
+.brand{font-weight:800}.brand span{color:#8cefff}.live{color:#91ffd4;font:10px ui-monospace,monospace}
+main{max-width:1440px;margin:auto;padding:20px;display:grid;grid-template-columns:250px minmax(300px,1fr) 330px;gap:16px;min-height:calc(100vh - 64px)}
+.panel{background:linear-gradient(145deg,#0b1a29e8,#07101be8);border:1px solid #8cefff30;border-radius:18px;padding:17px;box-shadow:0 14px 55px #0005}
+h2{font-size:12px;letter-spacing:.18em;color:#9befff;margin:0 0 14px}
+.gallery{display:flex;flex-direction:column;gap:9px}.character{display:flex;align-items:center;gap:10px;text-align:left;background:#0a1522;border:1px solid #8cefff24;color:#dffaff;border-radius:12px;padding:9px;cursor:pointer}.character.active{border-color:#8cefff;box-shadow:0 0 20px #55dfff24;background:#10283a}.thumb{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#9df8ff55,#16405a 60%,#08101b);font-size:20px}.character b{display:block;font-size:12px}.character small{display:block;color:#84a9bb;font-size:10px;margin-top:3px}
+.stage{position:relative;min-height:690px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}.stage:before{content:"";position:absolute;width:min(78%,650px);aspect-ratio:1;border:1px solid #8cefff28;border-radius:50%;box-shadow:0 0 75px #42b9ff16,inset 0 0 70px #42b9ff12}.stage:after{content:"";position:absolute;width:min(65%,530px);aspect-ratio:1;border:1px dashed #c29cff50;border-radius:50%;animation:spin 42s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+canvas{position:relative;z-index:1;width:min(100%,650px);height:590px;max-height:72vh}
+.nameplate{z-index:2;text-align:center;margin-top:-12px}.nameplate strong{font-size:18px;letter-spacing:.22em}.nameplate small{display:block;color:#86b6c9;font:9px ui-monospace,monospace;letter-spacing:.2em;margin-top:6px}
+.voice-orb{position:absolute;z-index:3;right:5%;top:13%;width:90px;height:90px;border-radius:50%;border:1px solid #a0f5ff88;display:grid;place-items:center;box-shadow:0 0 30px #56dcff33,inset 0 0 25px #56dcff22}.voice-orb:before{content:"";position:absolute;inset:9px;border:1px dashed #c29cff; border-radius:50%;animation:spin 12s linear infinite}.core{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,white,#a5f7ff 22%,#268bd5 65%,#101b48);box-shadow:0 0 26px #74efff}.voice-orb.active .core{animation:pulse .4s infinite alternate}@keyframes pulse{to{transform:scale(1.35);filter:brightness(1.7)}}
+.voice-label{position:absolute;right:4%;top:calc(13% + 100px);font:8px ui-monospace,monospace;letter-spacing:.15em;color:#9befff}
+label{display:block;color:#91eaff;font:9px ui-monospace,monospace;letter-spacing:.14em;margin:15px 0 7px}textarea,input,select{width:100%;background:#040c16;color:#eaffff;border:1px solid #70dfff4d;border-radius:9px;padding:11px;font:13px system-ui;outline:none}textarea{min-height:88px;resize:vertical}button{cursor:pointer;border:1px solid #7feaff80;background:#8cefff13;color:#dffaff;border-radius:9px;padding:10px 12px;font-size:10px;font-weight:700;letter-spacing:.08em}button:hover{background:#8cefff2b}.primary{background:#70dffb24;border-color:#9af3ff}.row{display:flex;gap:8px}.row>*{flex:1}.hint{font-size:10px;color:#8baabd;line-height:1.5}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}.status{font:10px/1.5 ui-monospace,monospace;color:#8eb7c9;min-height:30px;margin-top:10px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chip{padding:6px 8px;border:1px solid #78dfff35;border-radius:20px;font-size:9px;color:#9edbe8;cursor:pointer}.chip:hover{border-color:#9df5ff}
+footer{text-align:center;color:#54788c;font:9px ui-monospace,monospace;letter-spacing:.12em;padding:10px}
+@media(max-width:1050px){main{grid-template-columns:220px minmax(280px,1fr)}.right{grid-column:1/-1}.stage{min-height:620px}.right .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}}
+@media(max-width:680px){header{padding:0 14px}main{padding:10px;grid-template-columns:1fr;gap:10px}.gallery{display:grid;grid-template-columns:1fr 1fr}.stage{min-height:550px;grid-row:1}.stage:before{width:90%}.stage:after{width:74%}canvas{height:490px}.voice-orb{width:64px;height:64px;right:4%;top:7%}.core{width:25px;height:25px}.voice-label{top:calc(7% + 70px);right:3%;font-size:7px}.right .formgrid{display:block}.right{grid-column:auto}}
+</style>
+</head>
+<body>
+<header><div class="brand">PRILINA <span>/ CHARACTER STUDIO</span></div><div class="live">● NEURAL STUDIO READY</div></header>
+<main>
+<aside class="panel">
+<h2>CHARACTER GALLERY</h2>
+<div class="gallery" id="gallery"></div>
+<p class="hint" style="margin-top:14px">Select a character to switch its look, voice and acting profile. Your custom prompt can modify the selected character.</p>
+</aside>
+<section class="stage">
+<div class="voice-orb" id="voiceOrb"><div class="core"></div></div><div class="voice-label">NEURAL VOICE CORE</div>
+<canvas id="avatar" aria-label="Animated particle hologram character"></canvas>
+<div class="nameplate"><strong id="characterName">AURA</strong><small id="characterType">NEURAL PARTICLE AVATAR · ID 01</small></div>
+</section>
+<aside class="panel right">
+<h2>CHARACTER CREATOR</h2>
+<div class="formgrid">
+<div>
+<label for="prompt">DESCRIBE WHAT YOU WANT</label>
+<textarea id="prompt" placeholder="Example: Create a long hair girl with silver hair, blue eyes, white dress, gentle smile..."></textarea>
+<div class="chips"><span class="chip" data-prompt="long hair girl">Long hair</span><span class="chip" data-prompt="short hair girl">Short hair</span><span class="chip" data-prompt="silver hair">Silver hair</span><span class="chip" data-prompt="blue eyes">Blue eyes</span><span class="chip" data-prompt="smiling">Smile</span></div>
+<button class="primary" id="apply" style="width:100%;margin-top:10px">✦ APPLY CHARACTER PROMPT</button>
+<p class="hint">This demo interprets common appearance keywords and generates procedural particle variations. Full arbitrary AI-generated 3D characters need a connected character-generation service.</p>
+</div>
+<div>
+<label for="speech">SAY SOMETHING AS THIS CHARACTER</label>
+<textarea id="speech">Hello! I am Prilina. It is wonderful to meet you.</textarea>
+<div class="actions"><button class="primary" id="speak">▶ SPEAK</button><button id="stop">■ STOP</button></div>
+<label for="emotion">ACTING / EXPRESSION</label>
+<select id="emotion"><option value="neutral">Neutral</option><option value="happy">Happy / smiling</option><option value="curious">Curious</option><option value="sad">Sad</option><option value="confident">Confident</option></select>
+<div class="actions"><button id="act">PLAY EXPRESSION</button><button id="idle">IDLE</button></div>
+<div class="status" id="status" aria-live="polite">Choose a character or describe a new look.</div>
+</div>
+</div>
+<footer>PRILINA CHARACTER STUDIO · PROCEDURAL DEMO BUILD 01</footer>
+</aside>
+</main>
+<script>
+const configs=[
+{id:'aura',name:'AURA',type:'Calm · luminous',color:'#8cefff',hair:'long',emotion:'neutral'},
+{id:'nyx',name:'NYX',type:'Bold · midnight',color:'#a99aff',hair:'long',emotion:'confident'},
+{id:'lyra',name:'LYRA',type:'Playful · sky',color:'#79caff',hair:'short',emotion:'happy'},
+{id:'mira',name:'MIRA',type:'Warm · rose',color:'#ffadd5',hair:'long',emotion:'happy'},
+{id:'elara',name:'ELARA',type:'Elegant · silver',color:'#d7f7ff',hair:'long',emotion:'curious'},
+{id:'nova',name:'NOVA',type:'Creative · violet',color:'#c49aff',hair:'short',emotion:'neutral'}
+];
+let selected=0, speaking=false, expression='neutral',custom={};
+const gallery=document.getElementById('gallery'),canvas=document.getElementById('avatar'),ctx=canvas.getContext('2d'),orb=document.getElementById('voiceOrb');
+const status=document.getElementById('status');
+function renderGallery(){gallery.innerHTML='';configs.forEach((c,i)=>{const b=document.createElement('button');b.className='character'+(i===selected?' active':'');b.innerHTML='<span class="thumb">✧</span><span><b>'+c.name+'</b><small>'+c.type+'</small></span>';b.onclick=()=>select(i);gallery.appendChild(b)})}
+function select(i){selected=i;expression=configs[i].emotion;document.getElementById('characterName').textContent=configs[i].name;document.getElementById('characterType').textContent='NEURAL PARTICLE AVATAR · ID 0'+(i+1);document.getElementById('emotion').value=expression;renderGallery();status.textContent=configs[i].name+' selected.'}
+renderGallery();
+let W=520,H=620,dpr=1,particles=[];
+function makeParticles(){particles=[];const c=configs[selected],cfg=custom[selected]||{},long=(cfg.hair||c.hair)==='long';const cx=260,cy=235;
+ // Face oval surface
+ for(let i=0;i<4200;i++){const a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random()),x=cx+Math.cos(a)*78*r,y=cy+Math.sin(a)*111*r;particles.push({x,y,kind:'face',p:Math.random()*6.28,size:.5+Math.random()*1.1})}
+ // Hair cap and long side locks
+ for(let i=0;i<2600;i++){const a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random()),x=cx+Math.cos(a)*95*r,y=cy-48+Math.sin(a)*85*r;if(y<cy+5)particles.push({x,y,kind:'hair',p:Math.random()*6.28,size:.7+Math.random()*1.1})}
+ for(let i=0;i<(long?2600:900);i++){const side=Math.random()<.5?-1:1,t=Math.random(),x=cx+side*(77+Math.sin(t*6)*13+Math.random()*16),y=cy-35+t*(long?290:100);particles.push({x,y,kind:'hair',p:Math.random()*6.28,size:.55+Math.random()*1.1})}
+ // Eyes, brows, nose and readable lips
+ for(const side of [-1,1]){for(let i=0;i<160;i++){const t=i/159,x=cx+side*(20+t*38),y=cy-4-Math.sin(t*Math.PI)*10;particles.push({x,y,kind:'feature',p:Math.random()*6.28,size:1})}
+ for(let i=0;i<70;i++){const a=i/70*Math.PI*2;particles.push({x:cx+side*31+Math.cos(a)*10,y:cy+Math.sin(a)*5,kind:'eye',p:Math.random()*6.28,size:1.15})}}
+ for(let i=0;i<140;i++){const t=i/139;particles.push({x:cx+Math.sin(t*Math.PI)*7,y:cy+8+t*37,kind:'feature',p:Math.random()*6.28,size:.9})}
+ for(let i=0;i<220;i++){const t=i/219*2-1;particles.push({x:cx+t*24,y:cy+64+Math.abs(t)*-8+(expression==='happy'?Math.abs(t)*8:0),kind:'lip',p:Math.random()*6.28,size:1.15})}
+ // Neck and shoulder bust
+ for(let i=0;i<2100;i++){const a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random());particles.push({x:cx+Math.cos(a)*145*r,y:cy+250+Math.sin(a)*43*r,kind:'body',p:Math.random()*6.28,size:.55+Math.random()})}
+}
+function resize(){const rect=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);canvas.width=rect.width*dpr;canvas.height=rect.height*dpr;W=rect.width;H=rect.height;ctx.setTransform(dpr,0,0,dpr,0,0);makeParticles()}
+new ResizeObserver(resize).observe(canvas);
+function draw(t){ctx.clearRect(0,0,W,H);const scale=Math.min(W/520,H/620),ox=(W-520*scale)/2,oy=(H-620*scale)/2;ctx.save();ctx.translate(ox,oy);ctx.scale(scale,scale);const c=configs[selected],col=c.color;
+ // floating neural filaments behind character
+ for(let j=0;j<18;j++){const x=25+j*28,y=130+Math.sin(t*.0005+j)*90;ctx.strokeStyle=col+'22';ctx.beginPath();ctx.moveTo(x,y);ctx.bezierCurveTo(x+70,y-80,x-40,y+140,x+55,y+270);ctx.stroke()}
+ for(const p of particles){const pulse=.5+.5*Math.sin(t*.002+p.p),drift=Math.sin(t*.0008+p.p)*1.6;ctx.globalAlpha=.34+pulse*.62;ctx.fillStyle=p.kind==='hair'?col:p.kind==='lip'?'#ffe0ef':p.kind==='eye'?'#ffffff':p.kind==='body'?col:'#dffaff';ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=3+pulse*5;ctx.beginPath();ctx.arc(p.x+drift,p.y,p.size*(.7+pulse*.55),0,Math.PI*2);ctx.fill()}
+ // speaking mouth opens rhythmically; expression modifies resting curve
+ const open=speaking?(3+Math.abs(Math.sin(t*.018))*13):expression==='happy'?4:1.5;
+ ctx.globalAlpha=.9;ctx.strokeStyle='#f4ffff';ctx.lineWidth=2.2;ctx.shadowColor=col;ctx.shadowBlur=12;ctx.beginPath();ctx.moveTo(237,cySafe());ctx.quadraticCurveTo(260,cySafe()+open,283,cySafe());ctx.stroke();
+ // particles float like tiny neural sparks
+ ctx.restore();requestAnimationFrame(draw)}
+function cySafe(){return 299}
+requestAnimationFrame(draw);resize();
+function applyPrompt(){const p=document.getElementById('prompt').value.toLowerCase();if(!p.trim()){status.textContent='Write a character description first.';return}const c=configs[selected],cfg=custom[selected]||{};cfg.hair=/short hair|bob cut|pixie/.test(p)?'short':/long hair|long-haired/.test(p)?'long':cfg.hair||c.hair;
+ if(/silver|white hair|platinum/.test(p))c.color='#dffaff';else if(/pink|rose/.test(p))c.color='#ffadd5';else if(/purple|violet/.test(p))c.color='#c49aff';else if(/blue|cyan/.test(p))c.color='#79dfff';else if(/black hair|dark hair/.test(p))c.color='#9aa9c8';
+ if(/happy|smil/.test(p))expression='happy';else if(/sad/.test(p))expression='sad';else if(/confident|bold/.test(p))expression='confident';else if(/curious/.test(p))expression='curious';custom[selected]=cfg;document.getElementById('emotion').value=expression;status.textContent='Prompt applied to '+c.name+'. Particle appearance updated.';makeParticles();renderGallery()}
+document.getElementById('apply').onclick=applyPrompt;
+document.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{const p=document.getElementById('prompt');p.value=(p.value+' '+ch.dataset.prompt).trim()});
+document.getElementById('speak').onclick=()=>{const text=document.getElementById('speech').value.trim();if(!text)return;if(!window.speechSynthesis){status.textContent='Speech synthesis is unavailable in this browser.';return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const bn=/[\u0980-\u09FF]/.test(text);u.lang=bn?'bn-BD':'en-US';const voice=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith(bn?'bn':'en'));if(voice)u.voice=voice;u.rate=.94;u.pitch=1.05;u.onstart=()=>{speaking=true;orb.classList.add('active');status.textContent=configs[selected].name+' is speaking…'};u.onend=()=>{speaking=false;orb.classList.remove('active');status.textContent='Speech finished.'};u.onerror=()=>{speaking=false;orb.classList.remove('active');status.textContent='Voice could not start. Check device voice settings.'};speechSynthesis.speak(u)};
+document.getElementById('stop').onclick=()=>{speechSynthesis.cancel();speaking=false;orb.classList.remove('active');status.textContent='Stopped.'};
+document.getElementById('act').onclick=()=>{expression=document.getElementById('emotion').value;status.textContent='Expression set to '+expression+'.';makeParticles()};
+document.getElementById('idle').onclick=()=>{expression='neutral';document.getElementById('emotion').value='neutral';status.textContent='Idle expression restored.';makeParticles()};
+</script>
+</body></html>
