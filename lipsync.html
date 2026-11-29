@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050b18">
+<title>PRILINA — Neural Hologram Lip Sync</title>
+<style>
+:root{--cyan:#72f6ff;--blue:#4b8dff;--violet:#b18cff;--bg:#050b18;--glow:0 0 18px #72f6ff88,0 0 48px #4b8dff55}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 42%,#112d52 0,#09162c 36%,#050b18 72%);color:#dffcff;font-family:Inter,ui-sans-serif,system-ui,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(#72f6ff08 1px,transparent 1px),linear-gradient(90deg,#72f6ff08 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent)}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px clamp(18px,5vw,64px);border-bottom:1px solid #72f6ff22;letter-spacing:.18em;font-size:12px}
+.brand{font-weight:800;color:var(--cyan);text-shadow:var(--glow);font-size:16px}.status{color:#9afbd5}.status:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#66ffc0;margin-right:9px;box-shadow:0 0 12px #66ffc0}
+main{width:min(1120px,94vw);margin:auto;display:grid;grid-template-columns:1fr 300px;gap:30px;align-items:center;min-height:calc(100vh - 70px);padding:34px 0}
+.stage{position:relative;min-height:650px;display:grid;place-items:center;isolation:isolate}
+.ring{position:absolute;width:min(68vw,520px);aspect-ratio:1;border:1px solid #72f6ff55;border-radius:50%;box-shadow:0 0 60px #4b8dff20,inset 0 0 55px #4b8dff16;animation:spin 24s linear infinite}
+.ring:before,.ring:after{content:"";position:absolute;inset:7%;border:1px dashed #72f6ff55;border-radius:50%}.ring:after{inset:17%;border-style:solid;border-color:#b18cff44;animation:spin 18s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+figure{position:relative;width:min(62vw,410px);margin:0;filter:drop-shadow(0 0 22px #4bdfff66);animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+figure svg{width:100%;height:auto;overflow:visible}
+#eyes-open{animation:eyesOpen 5.4s infinite}
+#eyes-closed{animation:eyesClosed 5.4s infinite}
+@keyframes eyesOpen{0%,91%,96%,100%{opacity:1}93%,95%{opacity:0}}
+@keyframes eyesClosed{0%,91%,96%,100%{opacity:0}93%,95%{opacity:1}}
+.voice-box{margin-top:20px;padding-top:16px;border-top:1px solid #72f6ff25}
+.voice-box label{display:block;color:var(--cyan);font:10px ui-monospace,monospace;letter-spacing:.16em;margin-bottom:9px}
+.voice-box textarea{width:100%;min-height:82px;resize:vertical;background:#030c1c;color:#dffcff;border:1px solid #72f6ff55;padding:11px;font:13px/1.5 inherit;outline:none}
+.voice-box textarea:focus{border-color:var(--cyan);box-shadow:0 0 14px #72f6ff22}
+.voice-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.voice-actions button{margin-top:10px;font-size:10px;padding:11px}
+.voice-note{min-height:30px;margin:9px 0 0;font:10px/1.5 ui-monospace,monospace;color:#91b7c9}
+.voice-speaking{filter:drop-shadow(0 0 32px #72f6ffcc)!important}
+#mouth-shape{transform-box:fill-box;transform-origin:center;transition:transform .075s ease}
+.voice-speaking #mouth-shape{animation:mouthTalk .22s ease-in-out infinite alternate}
+@keyframes mouthTalk{from{transform:scaleY(.35)}to{transform:scaleY(1.65)}}
+@media(max-width:760px){.voice-box textarea{font-size:16px}}
+.scan{position:absolute;inset:8% 5%;background:repeating-linear-gradient(0deg,transparent 0 5px,#72f6ff12 6px 7px);mix-blend-mode:screen;pointer-events:none;animation:scan 7s linear infinite}
+@keyframes scan{to{background-position:0 120px}}
+.hud{position:absolute;color:#9cfaff;font:10px ui-monospace,monospace;letter-spacing:.15em}.hud.a{top:12%;left:4%}.hud.b{right:3%;bottom:17%;text-align:right}.hud.c{left:9%;bottom:12%}
+.panel{border:1px solid #72f6ff38;background:#07152ac9;backdrop-filter:blur(14px);padding:24px;box-shadow:0 0 35px #4b8dff14}
+.eyebrow{font-size:10px;letter-spacing:.24em;color:var(--cyan)}h1{font-size:clamp(34px,5vw,54px);line-height:.98;margin:13px 0 16px;letter-spacing:-.04em}h1 span{color:var(--cyan);text-shadow:var(--glow)}p{color:#9db8ce;font-size:14px;line-height:1.7}
+.metric{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #72f6ff20;font:11px ui-monospace,monospace;color:#a9c9dc}.metric b{color:var(--cyan);font-weight:500}
+button{width:100%;margin-top:18px;padding:13px;border:1px solid var(--cyan);background:#72f6ff12;color:var(--cyan);font-weight:700;letter-spacing:.14em;cursor:pointer;transition:.2s}button:hover{background:#72f6ff27;box-shadow:var(--glow)}
+footer{font-size:10px;color:#54758d;letter-spacing:.16em;margin-top:22px}
+.pulse{animation:pulse 1.8s ease-in-out infinite}@keyframes pulse{50%{opacity:.35}}
+@media(max-width:760px){main{grid-template-columns:1fr;gap:0;padding-top:10px}.stage{min-height:530px}.panel{margin:0 10px 30px}.ring{width:min(82vw,460px)}figure{width:min(78vw,390px)}header{padding:18px}}
+</style>
+</head>
+<body>
+<header><div class="brand">PRILINA<span style="color:#b18cff"> / </span>NEURAL</div><div class="status">SYSTEM ONLINE</div></header>
+<main>
+<section class="stage" aria-label="Animated holographic female avatar">
+<div class="ring"></div>
+<div class="hud a">HOLO-SCAN // 08.42<br>SUBJECT: PRILINA-01</div>
+<div class="hud b">NEURAL LINK <span class="pulse">●</span><br>STABILITY: 99.8%</div>
+<div class="hud c">FIG. 01 — SYNTHETIC AVATAR</div>
+<figure>
+<svg viewBox="0 0 420 570" role="img" aria-label="Stylized luminous holographic female face and shoulders">
+<defs>
+ <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8ffff"/><stop offset=".35" stop-color="#72f6ff"/><stop offset=".72" stop-color="#648dff"/><stop offset="1" stop-color="#d5aaff"/></linearGradient>
+ <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9ffff"/><stop offset=".45" stop-color="#4b9dff"/><stop offset="1" stop-color="#b18cff"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g fill="none" stroke="url(#skin)" stroke-width="2" filter="url(#glow)">
+ <path d="M210 55 C130 55 105 120 111 220 C115 300 151 344 210 354 C269 344 305 300 309 220 C315 120 290 55 210 55Z" fill="#42dfff" fill-opacity=".08"/>
+ <path d="M112 187 C76 80 142 24 216 30 C296 25 343 105 308 211 C298 135 274 91 235 82 C196 126 156 132 112 187Z" fill="url(#hair)" fill-opacity=".22"/>
+ <path d="M115 179 C75 260 99 343 152 371 M305 179 C345 260 321 343 268 371" stroke-width="5"/>
+ <path d="M147 202 Q177 183 199 204 M221 204 Q247 183 273 202" stroke-width="3"/>
+ <path d="M155 222 Q177 235 198 222 M222 222 Q244 235 265 222" stroke-width="2"/>
+ <path d="M210 218 L201 267 Q210 277 220 267" stroke-width="2"/>
+ <path d="M180 300 Q210 315 240 300" stroke-width="3"/>
+ <path d="M178 348 L174 390 Q210 419 246 390 L242 348"/>
+ <path d="M174 386 Q116 392 82 451 L55 535 M246 386 Q304 392 338 451 L365 535" stroke-width="4"/>
+ <path d="M55 535 Q210 565 365 535" stroke-width="3"/>
+ <path d="M130 125 Q210 4 290 125 M120 152 Q210 44 300 152" stroke-dasharray="4 8" opacity=".7"/>
+</g>
+<g id="eyes-open" fill="#bfffff" filter="url(#glow)">
+ <ellipse cx="177" cy="222" rx="9" ry="5" fill="#06172b" stroke="#a9fbff" stroke-width="1.5"/>
+ <ellipse cx="243" cy="222" rx="9" ry="5" fill="#06172b" stroke="#a9fbff" stroke-width="1.5"/>
+ <circle cx="178" cy="222" r="3.5"/><circle cx="242" cy="222" r="3.5"/>
+ <circle cx="179" cy="220.5" r="1.1" fill="#fff"/><circle cx="243" cy="220.5" r="1.1" fill="#fff"/>
+</g>
+<g id="eyes-closed" fill="none" stroke="#bfffff" stroke-width="3" stroke-linecap="round" filter="url(#glow)">
+ <path d="M165 223 Q177 231 189 223 M231 223 Q243 231 255 223"/>
+</g>
+<g fill="#a9fbff" filter="url(#glow)"><circle cx="210" cy="277" r="3"/><circle cx="210" cy="365" r="3"/></g>
+<g id="lip-sync-mouth" filter="url(#glow)"><path id="mouth-shape" d="M190 301 Q210 306 230 301 Q210 316 190 301Z" fill="#72f6ff" fill-opacity=".72" stroke="#c9ffff" stroke-width="1.5"/><path d="M194 302 Q210 305 226 302" fill="none" stroke="#ffffff" stroke-width="1" opacity=".8"/></g>
+<g stroke="#72f6ff" stroke-width="1" opacity=".55"><path d="M105 220H315M120 260H300M140 300H280M160 340H260" stroke-dasharray="2 7"/></g>
+</svg>
+<div class="scan"></div>
+</figure>
+</section>
+<aside class="panel">
+<div class="eyebrow">PROJECT // PRILINA-01</div>
+<h1>NEURAL<br><span>LIP SYNC</span></h1>
+<p>Prilina now moves her mouth with spoken words. Type a line and press Speak; mouth shapes follow speech timing when your browser provides word-boundary events.</p>
+<div class="metric"><span>AVATAR CORE</span><b>ACTIVE</b></div>
+<div class="metric"><span>LIGHT FIELD</span><b>CYAN / VIOLET</b></div>
+<div class="metric"><span>RENDER MODE</span><b>REALTIME CSS + SVG</b></div>
+<button id="toggle">PAUSE ANIMATION</button>
+<div class="voice-box">
+ <label for="speechText">TALK TO PRILINA // LIVE LIP SYNC</label>
+ <textarea id="speechText" lang="bn" placeholder="এখানে লিখো, প্রিলিনা পড়ে শোনাবে...">Hello! I am Prilina. It is lovely to meet you.</textarea>
+ <div class="voice-actions">
+  <button id="speakBtn" type="button">▶ SPEAK</button>
+  <button id="stopBtn" type="button">■ STOP</button>
+ </div>
+ <p class="voice-note" id="voiceStatus" aria-live="polite">Ready. Mouth movement follows speech; exact phoneme sync depends on browser voice events.</p>
+</div>
+<footer>PRILINA LIP-SYNC EDITION<br>BUILD 01.01 // EXPERIMENTAL</footer>
+</aside>
+</main>
+<script>
+const btn=document.querySelector('#toggle');let paused=false;
+btn.addEventListener('click',()=>{paused=!paused;document.querySelectorAll('.ring,figure,.scan').forEach(el=>el.style.animationPlayState=paused?'paused':'running');btn.textContent=paused?'RESUME ANIMATION':'PAUSE ANIMATION';});
+const speechText=document.querySelector('#speechText');
+const speakBtn=document.querySelector('#speakBtn');
+const stopBtn=document.querySelector('#stopBtn');
+const voiceStatus=document.querySelector('#voiceStatus');
+const avatar=document.querySelector('figure');
+const synth=window.speechSynthesis;
+function setSpeaking(active){avatar.classList.toggle('voice-speaking',active);}
+speakBtn.addEventListener('click',()=>{
+ const text=speechText.value.trim();
+ if(!text){voiceStatus.textContent='আগে কিছু লিখো, তারপর Speak চাপো।';return;}
+ if(!('speechSynthesis' in window)){voiceStatus.textContent='এই ব্রাউজারে Text-to-Speech সমর্থিত নয়।';return;}
+ synth.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ const voices=synth.getVoices();
+ const lang=text.match(/[\u0980-\u09FF]/)?'bn-BD':'en-US';
+ const matching=voices.find(v=>v.lang.toLowerCase().startsWith(lang.toLowerCase())) ||
+   voices.find(v=>v.lang.toLowerCase().startsWith(lang.split('-')[0]));
+ if(matching) utterance.voice=matching;
+ utterance.lang=matching?matching.lang:lang;
+ utterance.rate=0.92;utterance.pitch=1.08;
+ utterance.onstart=()=>{setSpeaking(true);voiceStatus.textContent='Prilina is speaking… mouth animation active.';};
+ utterance.onboundary=(event)=>{
+   const ch=text.charAt(event.charIndex||0).toLowerCase();
+   const wide='aоуওআঅ'; const round='oউওউ'; 
+   const amount=/[aeiouyঅআইঈউঊএঐওঔা িীুূেৈোৌ]/i.test(ch)?1.45:(/[bmpfvমবপফভ]/i.test(ch)?0.18:0.75);
+   const mouth=document.querySelector('#mouth-shape');
+   mouth.style.transform='scaleY('+amount+')';
+   if(round.includes(ch)) mouth.style.transform+=' scaleX(.78)';
+ };
+ utterance.onend=()=>{setSpeaking(false);document.querySelector('#mouth-shape').style.transform='scaleY(1)';voiceStatus.textContent='Finished speaking.';};
+ utterance.onerror=()=>{setSpeaking(false);document.querySelector('#mouth-shape').style.transform='scaleY(1)';voiceStatus.textContent='Speech could not start. Check your device voice settings.';};
+ synth.speak(utterance);
+});
+stopBtn.addEventListener('click',()=>{if('speechSynthesis' in window)synth.cancel();setSpeaking(false);voiceStatus.textContent='Speech stopped.';});
+window.addEventListener('beforeunload',()=>{if('speechSynthesis' in window)synth.cancel();});
+</script>
+</body>
+</html>
