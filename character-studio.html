@@ -30,7 +30,7 @@ body{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 4
 .modeSwitch button.active{background:#242a30;color:#f4fcff;box-shadow:0 2px 12px #0008}.modeSwitch button.active:before{content:"● ";color:var(--cyan)}
 .gear{border:1px solid #1d5962;color:var(--cyan);font-size:20px;padding:5px 12px}
 .visual{position:relative;flex:1;min-height:0;border:1px solid color-mix(in srgb,var(--mode) 42%,#10232a);background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--mode) 17%,#07171f),#07171f 65%,#061016);clip-path:polygon(5% 0,100% 0,100% 93%,94% 100%,0 100%,0 7%);overflow:hidden;box-shadow:inset 0 0 55px #1aafca12}
-.visual:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 44%,transparent 30%,#03101788 100%),linear-gradient(0deg,#061017aa,transparent 24%,transparent 80%,#06101766)}
+.visual.signal-mode{box-shadow:inset 0 0 95px #36cfff35,0 0 28px #36cfff22}.visual.signal-mode:after{content:"VOCAL SIGNAL / INPUT STREAM";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:10px ui-monospace,monospace;letter-spacing:.32em;color:#b9f7ff88;pointer-events:none;white-space:nowrap}.visual:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 44%,transparent 30%,#03101788 100%),linear-gradient(0deg,#061017aa,transparent 24%,transparent 80%,#06101766)}
 #avatar{position:absolute;inset:0;width:100%;height:100%;display:block}
 .scan{position:absolute;inset:0;pointer-events:none;z-index:2;background:repeating-linear-gradient(0deg,transparent 0 4px,#a7f5ff06 5px 6px);mix-blend-mode:screen}
 .status{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:14px;padding:12px 18px;border:1px solid #243b44;border-radius:30px;background:#08141dcc;box-shadow:0 8px 25px #0008;white-space:nowrap;font-size:13px;color:#b8d0d7}
@@ -345,7 +345,7 @@ body{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 4
   document.getElementById('who').textContent='V4 ORIGINAL';
  }
  let previous=new Float32Array(count*3);make(0);humanTargets.set(targets);positions.set(targets);previous.set(targets);geo.attributes.position.needsUpdate=true;
- function select(id){if(id===identity)return;previous.set(positions);identity=id;const useV4=(id===5);faceModel.visible=!useV4;v4CharacterModel.visible=useV4;if(useV4)makeV4();else make(id);humanTargets.set(targets);if(currentForm==='signal')makeSignalTargets();morph=0}
+ function select(id){if(id===identity)return;previous.set(positions);identity=id;const useV4=(id===5);faceModel.visible=currentForm==='human'&&!useV4;v4CharacterModel.visible=currentForm==='human'&&useV4;if(useV4)makeV4();else make(id);humanTargets.set(targets);if(currentForm==='signal')makeSignalTargets();morph=0}
  function resize(){let w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();let mobile=w<600;camera.position.z=mobile?7.5:7.8;root.scale.setScalar(mobile?1.13:1.04)}
  addEventListener('resize',resize);resize();
  const bars=document.getElementById('bars');for(let i=0;i<9;i++){let e=document.createElement('i');e.style.animationDelay=(i*.06)+'s';bars.appendChild(e)}
@@ -395,7 +395,7 @@ function makeSignalTargets(){
   const next=form==='signal'?'signal':'human';if(next===currentForm)return;
   previous.set(positions);currentForm=next;
   if(next==='signal')makeSignalTargets();else targets.set(humanTargets);
-  morph=0;document.querySelector('.visual').classList.toggle('signal-mode',next==='signal');
+  morph=0;faceModel.visible=next==='human'&&identity!==5;v4CharacterModel.visible=next==='human'&&identity===5;document.querySelector('.visual').classList.toggle('signal-mode',next==='signal');
  }
  function applyMood(mood){
   const aliases={joy:'happy',happiness:'happy',sadness:'sad',anger:'angry',peaceful:'calm',interested:'curious',affection:'love'};
