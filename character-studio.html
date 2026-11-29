@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#050b10">
 <title>PRILINA — Living Neural Hologram V5</title>
 <style>
-:root{--cyan:#56eaff;--green:#48e58b;--red:#ff6a70;--ice:#d9fbff;--bg:#03080c;--mode:#56eaff;--mode-rgb:86,234,255}
+:root{--cyan:#56eaff;--green:#48e58b;--red:#ff6a70;--ice:#d9fbff;--bg:#03080c;--mode:#56eaff;--mode-rgb:86,234,255;--beam-color:#56eaff}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d12;color:#eafaff;font-family:Inter,system-ui,Arial,sans-serif}
 body{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,#18232b,#080d12 70%)}
 .shell{position:relative;width:min(96vw,1480px);height:min(88vh,850px);min-height:540px;border:1px solid #26323a;border-radius:38px;background:rgba(0,0,0,.88);box-shadow:0 24px 90px #0009,inset 0 0 45px #15222a44;overflow:hidden;display:grid;grid-template-columns: minmax(250px,34%) 1fr;padding:26px 30px}
@@ -33,13 +33,13 @@ body{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 4
 .visual.signal-mode{box-shadow:inset 0 0 95px #36cfff35,0 0 28px #36cfff22}.visual.signal-mode:after{content:"VOCAL SIGNAL / INPUT STREAM";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:10px ui-monospace,monospace;letter-spacing:.32em;color:#b9f7ff88;pointer-events:none;white-space:nowrap}.visual:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 44%,transparent 30%,#03101788 100%),linear-gradient(0deg,#061017aa,transparent 24%,transparent 80%,#06101766)}
 #avatar{position:absolute;inset:0;width:100%;height:100%;display:block}
 .scan{position:absolute;inset:0;pointer-events:none;z-index:2;background:repeating-linear-gradient(0deg,transparent 0 4px,#a7f5ff06 5px 6px);mix-blend-mode:screen}
-.status{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:14px;padding:12px 18px;border:1px solid #243b44;border-radius:30px;background:#08141dcc;box-shadow:0 8px 25px #0008;white-space:nowrap;font-size:13px;color:#b8d0d7}
+.tts-panel{position:relative;z-index:5;display:flex;gap:8px;align-items:center;padding:9px 0 0;min-height:68px}.tts-panel textarea{flex:1;min-width:0;height:48px;resize:none;border:1px solid #25434d;border-radius:10px;background:#08141d;color:#eafaff;padding:9px 11px;font:12px system-ui;outline:none}.tts-panel button{border:1px solid #245461;background:#0c2029;color:#bff8ff;border-radius:10px;padding:11px 13px;font-weight:700;font-size:11px;white-space:nowrap}.tts-panel button.primary{background:#123743;border-color:#3c9caf}.tts-panel select{max-width:100px;background:#08141d;color:#bff8ff;border:1px solid #25434d;border-radius:9px;padding:10px 5px;font-size:11px}.visual{min-height:0}.status{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:14px;padding:12px 18px;border:1px solid #243b44;border-radius:30px;background:#08141dcc;box-shadow:0 8px 25px #0008;white-space:nowrap;font-size:13px;color:#b8d0d7}
 .status .bars{display:flex;align-items:center;gap:3px;height:18px}.bars i{width:3px;height:6px;background:var(--mode);border-radius:4px;box-shadow:0 0 7px var(--mode);animation:eq .65s ease-in-out infinite alternate}.bars i:nth-child(2n){animation-delay:.2s}.bars i:nth-child(3n){animation-delay:.35s}@keyframes eq{to{height:17px}}
 .status button{border:0;background:none;color:#b6d5dd;font-size:17px;padding:0 2px;cursor:pointer}
 .caption{position:absolute;top:20px;left:24px;z-index:3;font:10px ui-monospace,monospace;letter-spacing:.2em;color:#6a9eaa}
 .identity{position:absolute;top:18px;left:50%;transform:translateX(-50%);z-index:3;text-align:center;pointer-events:none}.identity strong{font-size:13px;letter-spacing:.3em;color:var(--mode);text-shadow:0 0 14px var(--mode)}.identity small{display:block;color:#638994;font-size:9px;letter-spacing:.2em;margin-top:5px}
 .loading{position:absolute;inset:0;z-index:10;display:grid;place-items:center;background:#061017;color:#9cefff;font:11px ui-monospace;letter-spacing:.2em}.loading.hide{display:none}
-@media(max-width:760px){body{display:block}.shell{width:100%;height:100dvh;min-height:0;border:0;border-radius:0;padding:12px 12px 14px;grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:10px}.left{order:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:0 0 2px;align-items:end}.brand{display:none}.module{height:62px;padding:5px 3px;gap:3px;justify-content:center;flex-direction:column;text-align:center;clip-path:polygon(8% 0,100% 0,100% 85%,92% 100%,0 100%,0 12%)}.module:before{display:none}.module:after{width:5px;height:5px;right:4px;top:7px;transform:none}.module .ico{width:27px;height:27px;border-radius:8px;font-size:15px}.module strong{font-size:8px;letter-spacing:.07em}.module small{display:none}.right{order:1;min-height:0}.toolbar{height:43px}.modeSwitch button{padding:7px 12px;font-size:10px}.gear{font-size:16px}.visual{min-height:0}.status{bottom:12px;padding:9px 12px;gap:9px;font-size:11px}.caption{top:12px;left:12px;font-size:8px}.identity{top:12px}.identity strong{font-size:10px}.identity small{font-size:7px}}
+@media(max-width:760px){.tts-panel{min-height:60px;padding-top:6px;gap:5px}.tts-panel textarea{height:42px;font-size:11px}.tts-panel button{padding:9px 8px;font-size:10px}.tts-panel select{max-width:78px;padding:8px 3px}body{display:block}.shell{width:100%;height:100dvh;min-height:0;border:0;border-radius:0;padding:12px 12px 14px;grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:10px}.left{order:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:0 0 2px;align-items:end}.brand{display:none}.module{height:62px;padding:5px 3px;gap:3px;justify-content:center;flex-direction:column;text-align:center;clip-path:polygon(8% 0,100% 0,100% 85%,92% 100%,0 100%,0 12%)}.module:before{display:none}.module:after{width:5px;height:5px;right:4px;top:7px;transform:none}.module .ico{width:27px;height:27px;border-radius:8px;font-size:15px}.module strong{font-size:8px;letter-spacing:.07em}.module small{display:none}.right{order:1;min-height:0}.toolbar{height:43px}.modeSwitch button{padding:7px 12px;font-size:10px}.gear{font-size:16px}.visual{min-height:0}.status{bottom:12px;padding:9px 12px;gap:9px;font-size:11px}.caption{top:12px;left:12px;font-size:8px}.identity{top:12px}.identity strong{font-size:10px}.identity small{font-size:7px}}
 @media(max-height:620px) and (max-width:760px){.left{gap:4px}.module{height:53px}.module .ico{width:23px;height:23px}.status{bottom:7px}}
 </style>
 </head>
@@ -54,7 +54,7 @@ body{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 4
  </aside>
  <main class="right">
   <div class="toolbar"><div class="modeSwitch"><button class="active" id="newMode">new</button><button id="classicMode">classic</button></div><button class="gear" id="settings" aria-label="Settings">⚙</button></div>
-  <section class="visual"><canvas id="avatar"></canvas><div class="scan"></div><div class="caption">PARTICLE MATRIX / LIVE RENDER</div><div class="identity"><strong id="who">A U R A</strong><small>FEMALE NEURAL HOLOGRAM</small></div><div class="status"><button id="mic" aria-label="Microphone">♩</button><span class="bars" id="bars"></span><span id="state">PRILINA IS STANDING BY</span><button id="power" aria-label="Power">⏻</button></div><div class="loading" id="loading">INITIALIZING HOLOGRAM MATRIX…</div></section>
+  <section class="visual"><canvas id="avatar"></canvas><div class="scan"></div><div class="caption">PARTICLE MATRIX / LIVE RENDER</div><div class="identity"><strong id="who">A U R A</strong><small>FEMALE NEURAL HOLOGRAM</small></div><div class="status"><button id="mic" aria-label="Microphone" title="Start voice input">🎙</button><span class="bars" id="bars"></span><span id="state">PRILINA IS STANDING BY</span><button id="power" aria-label="Power">⏻</button></div><div class="loading" id="loading">INITIALIZING HOLOGRAM MATRIX…</div></section><div class="tts-panel"><textarea id="ttsText" placeholder="এখানে লিখে Prilina-কে কথা বলাও…">Hello! I am Prilina, your neural assistant.</textarea><select id="ttsLang" aria-label="Voice language"><option value="en-US">English</option><option value="bn-BD">বাংলা</option><option value="en-GB">English UK</option></select><button class="primary" id="speakBtn">▶ SPEAK</button><button id="stopBtn">■ STOP</button></div>
  </main>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" onerror="this.onerror=null;this.src='https://unpkg.com/three@0.160.0/build/three.min.js'"></script>
@@ -194,6 +194,16 @@ body{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 4
  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(positions,3));geo.setAttribute('color',new THREE.BufferAttribute(colors,3));
  const material=new THREE.PointsMaterial({size:.023,vertexColors:true,transparent:true,opacity:.82,depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:true});
  root.add(new THREE.Points(geo,material));
+ // Separate neural light rays: mood changes ONLY this beam material, never the character palette.
+ const rayPositions=[];
+ for(let i=0;i<190;i++){
+  const a=Math.random()*Math.PI*2,b=rand(-.95,.95),r=Math.sqrt(1-b*b);
+  const x=r*Math.cos(a),y=b,z=r*Math.sin(a);
+  rayPositions.push(x*.20,y*.20,z*.20,x*(1.15+Math.random()*.75),y*(1.15+Math.random()*.75),z*(1.15+Math.random()*.75));
+ }
+ const rayGeo=new THREE.BufferGeometry();rayGeo.setAttribute('position',new THREE.Float32BufferAttribute(rayPositions,3));
+ const rayMat=new THREE.LineBasicMaterial({color:0x56eaff,transparent:true,opacity:.0,blending:THREE.AdditiveBlending,depthWrite:false});
+ const neuralRays=new THREE.LineSegments(rayGeo,rayMat);neuralRays.visible=false;root.add(neuralRays);
  const names=['A U R A','N Y X','L Y R A','M I R A','E L A R A','V4 ORIGINAL'],palette=[0x69dcff,0x4a9dff,0x8eeaff,0x8ce9ff,0x66cfff,0x9af5ff];
  let identity=0,morph=1,speaking=false,listening=false;
  let humanTargets=new Float32Array(targets),currentForm='human',currentMood='neutral';
@@ -378,8 +388,12 @@ body{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 4
  window.dispatchEvent(new CustomEvent('prilina-avatar-ready'));
  function setMode(mode){
   const m=String(mode||'new').toLowerCase(),themes={new:{hex:'#56eaff',rgb:'86,234,255',color:0x56eaff},classic:{hex:'#d6b7ff',rgb:'214,183,255',color:0xd6b7ff},voice:{hex:'#62ffb8',rgb:'98,255,184',color:0x62ffb8},listening:{hex:'#ffc66d',rgb:'255,198,109',color:0xffc66d},happy:{hex:'#ffca58',rgb:'255,202,88',color:0xffca58},sad:{hex:'#629bff',rgb:'98,155,255',color:0x629bff},angry:{hex:'#ff536d',rgb:'255,83,109',color:0xff536d},calm:{hex:'#67e6bd',rgb:'103,230,189',color:0x67e6bd},curious:{hex:'#bd83ff',rgb:'189,131,255',color:0xbd83ff},love:{hex:'#ff83c8',rgb:'255,131,200',color:0xff83c8},neutral:{hex:'#56eaff',rgb:'86,234,255',color:0x56eaff}};
-  const t=themes[m]||themes.new;document.documentElement.style.setProperty('--mode',t.hex);document.documentElement.style.setProperty('--mode-rgb',t.rgb);
-  hairMat.color.setHex(t.color);skinMat.emissive.setHex(t.color);v4HairMat.color.setHex(t.color);v4SkinMat.emissive.setHex(t.color);const tint=new THREE.Color(t.color);for(let i=0;i<colors.length;i+=3){const lum=Math.max(.28,(colors[i]+colors[i+1]+colors[i+2])/3);colors[i]=tint.r*lum*1.55;colors[i+1]=tint.g*lum*1.55;colors[i+2]=tint.b*lum*1.55;}geo.attributes.color.needsUpdate=true;document.getElementById('state').textContent=m.toUpperCase()+' MODE';
+   const t=themes[m]||themes.new;
+  // Keep the character's face, hair, clothing and particle colors unchanged.
+  // Only the dedicated neural light-ray material follows the mood.
+  document.documentElement.style.setProperty('--beam-color',t.hex);
+  rayMat.color.setHex(t.color);
+  document.getElementById('state').textContent=m.toUpperCase()+' · LIGHT RAYS';
   return m;
  }
 function makeSignalTargets(){
@@ -395,7 +409,7 @@ function makeSignalTargets(){
   const next=form==='signal'?'signal':'human';if(next===currentForm)return;
   previous.set(positions);currentForm=next;
   if(next==='signal')makeSignalTargets();else targets.set(humanTargets);
-  morph=0;faceModel.visible=next==='human'&&identity!==5;v4CharacterModel.visible=next==='human'&&identity===5;document.querySelector('.visual').classList.toggle('signal-mode',next==='signal');
+  morph=0;faceModel.visible=next==='human'&&identity!==5;v4CharacterModel.visible=next==='human'&&identity===5;neuralRays.visible=next==='signal';rayMat.opacity=next==='signal'?.88:0;document.querySelector('.visual').classList.toggle('signal-mode',next==='signal');
  }
  function applyMood(mood){
   const aliases={joy:'happy',happiness:'happy',sadness:'sad',anger:'angry',peaceful:'calm',interested:'curious',affection:'love'};
@@ -424,13 +438,42 @@ function makeSignalTargets(){
  const modeNew=document.getElementById('newMode'),modeClassic=document.getElementById('classicMode');
  modeNew.onclick=()=>{modeNew.classList.add('active');modeClassic.classList.remove('active');setMode('new');select((identity+1)%6)};
  modeClassic.onclick=()=>{modeClassic.classList.add('active');modeNew.classList.remove('active');setMode('classic')};
- document.getElementById('mic').onclick=()=>{listening=!listening;speaking=false;setMode(listening?'listening':'new');document.getElementById('state').textContent=listening?'LISTENING FOR YOUR VOICE':'PRILINA IS STANDING BY'};
- document.getElementById('power').onclick=()=>{window.PrilinaHologram.stop();setAgentState('idle','neutral');document.getElementById('state').textContent='HOLOGRAM LINK STANDBY'};
+ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ let recognition=null,recognitionActive=false;
+ if(SpeechRecognition){
+  recognition=new SpeechRecognition();recognition.continuous=false;recognition.interimResults=true;recognition.lang='bn-BD';
+  recognition.onresult=e=>{let transcript='';for(let i=e.resultIndex;i<e.results.length;i++)transcript+=e.results[i][0].transcript;document.getElementById('ttsText').value=transcript;};
+  recognition.onerror=e=>{document.getElementById('state').textContent='MIC ERROR · '+e.error.toUpperCase();};
+  recognition.onend=()=>{recognitionActive=false;if(listening)setAgentState('idle',currentMood);};
+ }
+ document.getElementById('mic').onclick=()=>{
+  if(!recognition){document.getElementById('state').textContent='VOICE INPUT NOT SUPPORTED · TRY CHROME';return;}
+  if(recognitionActive){recognition.stop();return;}
+  try{recognition.lang=document.getElementById('ttsLang').value;recognition.start();recognitionActive=true;setAgentState('listening',currentMood);}
+  catch(e){document.getElementById('state').textContent='MIC START FAILED · CHECK PERMISSION';}
+ };
+ const synth=window.speechSynthesis;
+ function stopTTS(){if(synth)synth.cancel();speaking=false;ttsLevel=0;manualAmount=0;manualViseme='sil';setAgentState('idle',currentMood);}
+ document.getElementById('speakBtn').onclick=()=>{
+  if(!synth||!window.SpeechSynthesisUtterance){document.getElementById('state').textContent='TTS NOT AVAILABLE IN THIS BROWSER';return;}
+  const text=document.getElementById('ttsText').value.trim();if(!text)return;
+  if(recognitionActive&&recognition)recognition.stop();synth.cancel();
+  const utterance=new SpeechSynthesisUtterance(text);utterance.lang=document.getElementById('ttsLang').value;utterance.rate=0.96;utterance.pitch=1.08;utterance.volume=1;
+  const voices=synth.getVoices();const lang=utterance.lang.toLowerCase().split('-')[0];utterance.voice=voices.find(v=>v.lang.toLowerCase()===utterance.lang.toLowerCase())||voices.find(v=>v.lang.toLowerCase().startsWith(lang))||null;
+  utterance.onstart=()=>{setAgentState('speaking',currentMood);};
+  utterance.onboundary=e=>{const c=(text[e.charIndex]||'').toLowerCase();const vowel='aআা';const open='aeiouআাআইঈওঔ';manualViseme=open.includes(c)?'aa':('mbp'.includes(c)?'mbp':'sil');manualAmount=.55;ttsLevel=.22;};
+  utterance.onend=()=>{manualViseme='sil';setAgentState('idle',currentMood);};
+  utterance.onerror=()=>{manualViseme='sil';setAgentState('idle',currentMood);document.getElementById('state').textContent='TTS ERROR · CHECK DEVICE VOICES';};
+  synth.speak(utterance);
+ };
+ document.getElementById('stopBtn').onclick=stopTTS;
+ document.getElementById('power').onclick=()=>{window.PrilinaHologram.stop();stopTTS();if(recognitionActive&&recognition)recognition.stop();setAgentState('idle','neutral');document.getElementById('state').textContent='HOLOGRAM LINK STANDBY'};
  function frame(now){requestAnimationFrame(frame);let t=now*.001;if(morph<1)morph=Math.min(1,morph+.022);
   if(analyser&&audioData){analyser.getByteTimeDomainData(audioData);let sum=0;for(let i=0;i<audioData.length;i++){let q=(audioData[i]-128)/128;sum+=q*q}ttsLevel=clamp(Math.sqrt(sum/audioData.length)*5);if(ttsLevel>.025)speaking=true;else if(ttsLevel<.012)speaking=false}
   else if(!speaking)ttsLevel*=.82;
   if(speaking&&!analyser&&manualViseme==='sil')ttsLevel=Math.max(ttsLevel,.08+.10*(.5+.5*Math.sin(t*13)));
   setVisemePose();
+  if(neuralRays.visible){neuralRays.rotation.y=t*.24;neuralRays.rotation.z=Math.sin(t*.7)*.08;rayMat.opacity=.52+Math.min(.42,ttsLevel*.7)+.12*Math.sin(t*4);}
   headMotion.rotation.y=Math.sin(t*.34)*.055+Math.sin(t*.91)*.012;headMotion.rotation.x=Math.sin(t*.55)*.018+(speaking?Math.sin(t*3)*.008:0);headMotion.position.y=Math.sin(t*1.15)*.018;
   hairGroup.rotation.z=Math.sin(t*.72)*.025+Math.sin(t*1.31)*.009;hairGroup.rotation.x=Math.sin(t*.83)*.018;v4CharacterModel.rotation.y=Math.sin(t*.34)*.045;v4CharacterModel.rotation.z=Math.sin(t*.3)*.012;if(typeof v4HairGroup!=='undefined'){v4HairGroup.rotation.z=Math.sin(t*.72)*.012+Math.sin(t*1.1)*.006;v4HairGroup.rotation.x=Math.sin(t*.83)*.009;}
   const p=geo.attributes.position.array;
