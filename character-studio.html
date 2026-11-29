@@ -36,15 +36,15 @@ footer{text-align:center;color:#54788c;font:9px ui-monospace,monospace;letter-sp
 <section class="stage">
 <div class="voice-orb" id="voiceOrb"><div class="core"></div></div><div class="voice-label">NEURAL VOICE CORE</div>
 <canvas id="avatar" aria-label="Animated particle hologram character"></canvas>
-<div class="nameplate"><strong id="characterName">AURA</strong><small id="characterType">NEURAL PARTICLE AVATAR · ID 01</small></div>
+<div class="nameplate"><strong id="characterName">AURA</strong><small id="characterType">LONG-HAIR SAREE NEURAL HOLOGRAM · ID 01</small></div>
 </section>
 <aside class="panel right">
 <h2>CHARACTER CREATOR</h2>
 <div class="formgrid">
 <div>
 <label for="prompt">DESCRIBE WHAT YOU WANT</label>
-<textarea id="prompt" placeholder="Example: Create a long hair girl with silver hair, blue eyes, white dress, gentle smile..."></textarea>
-<div class="chips"><span class="chip" data-prompt="long hair girl">Long hair</span><span class="chip" data-prompt="short hair girl">Short hair</span><span class="chip" data-prompt="silver hair">Silver hair</span><span class="chip" data-prompt="blue eyes">Blue eyes</span><span class="chip" data-prompt="smiling">Smile</span></div>
+<textarea id="prompt" placeholder="Create a long-haired Bengali woman wearing an elegant flowing saree, glowing cyan neural particles..."></textarea>
+<div class="chips"><span class="chip" data-prompt="long hair girl">Long hair</span><span class="chip" data-prompt="short hair girl">Short hair</span><span class="chip" data-prompt="silver hair">Silver hair</span><span class="chip" data-prompt="blue eyes">Blue eyes</span><span class="chip" data-prompt="wearing a saree">Saree</span><span class="chip" data-prompt="flowing pallu">Flowing pallu</span><span class="chip" data-prompt="smiling">Smile</span></div>
 <button class="primary" id="apply" style="width:100%;margin-top:10px">✦ APPLY CHARACTER PROMPT</button>
 <p class="hint">This demo interprets common appearance keywords and generates procedural particle variations. Full arbitrary AI-generated 3D characters need a connected character-generation service.</p>
 </div>
@@ -58,7 +58,7 @@ footer{text-align:center;color:#54788c;font:9px ui-monospace,monospace;letter-sp
 <div class="status" id="status" aria-live="polite">Choose a character or describe a new look.</div>
 </div>
 </div>
-<footer>PRILINA CHARACTER STUDIO · PROCEDURAL DEMO BUILD 01</footer>
+<footer>PRILINA · SAREE NEURAL HOLOGRAM EDITION</footer>
 </aside>
 </main>
 <script>
@@ -82,7 +82,12 @@ function makeParticles(){particles=[];const c=configs[selected],cfg=custom[selec
  for(let i=0;i<4200;i++){const a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random()),x=cx+Math.cos(a)*78*r,y=cy+Math.sin(a)*111*r;particles.push({x,y,kind:'face',p:Math.random()*6.28,size:.5+Math.random()*1.1})}
  // Hair cap and long side locks
  for(let i=0;i<2600;i++){const a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random()),x=cx+Math.cos(a)*95*r,y=cy-48+Math.sin(a)*85*r;if(y<cy+5)particles.push({x,y,kind:'hair',p:Math.random()*6.28,size:.7+Math.random()*1.1})}
- for(let i=0;i<(long?2600:900);i++){const side=Math.random()<.5?-1:1,t=Math.random(),x=cx+side*(77+Math.sin(t*6)*13+Math.random()*16),y=cy-35+t*(long?290:100);particles.push({x,y,kind:'hair',p:Math.random()*6.28,size:.55+Math.random()*1.1})}
+ for(let i=0;i<(long?3900:1100);i++){const side=Math.random()<.5?-1:1,t=Math.random(),x=cx+side*(77+Math.sin(t*6)*16+Math.sin(t*13)*5+Math.random()*18),y=cy-35+t*(long?365:115);particles.push({x,y,kind:'hair',p:Math.random()*6.28,size:.55+Math.random()*1.25})}
+ // Luminous saree silhouette with pleats and a diagonal shoulder pallu.
+ for(let i=0;i<3000;i++){const t=Math.random(),u=Math.random(),x=183+u*(188-34*t)+Math.sin(t*8)*5,y=365+t*178;if(x>cx-145&&x<cx+145)particles.push({x,y,kind:'sari',p:Math.random()*6.28,size:.65+Math.random()*1.2})}
+ for(let i=0;i<1250;i++){const t=Math.random(),u=Math.random(),x=190+t*145+u*26,y=350+t*142-u*18;particles.push({x,y,kind:'sariBorder',p:Math.random()*6.28,size:.7+Math.random()*1.25})}
+ for(let k=0;k<9;k++)for(let j=0;j<65;j++){const t=j/64;particles.push({x:210+k*13+Math.sin(t*5+k*.3)*5,y:390+t*145,kind:'sariBorder',p:Math.random()*6.28,size:.65})}
+ for(let i=0;i<90;i++){const a=i/90*Math.PI*2;particles.push({x:260+Math.cos(a)*13,y:465+Math.sin(a)*7,kind:'jewel',p:Math.random()*6.28,size:1.1})}
  // Eyes, brows, nose and readable lips
  for(const side of [-1,1]){for(let i=0;i<160;i++){const t=i/159,x=cx+side*(20+t*38),y=cy-4-Math.sin(t*Math.PI)*10;particles.push({x,y,kind:'feature',p:Math.random()*6.28,size:1})}
  for(let i=0;i<70;i++){const a=i/70*Math.PI*2;particles.push({x:cx+side*31+Math.cos(a)*10,y:cy+Math.sin(a)*5,kind:'eye',p:Math.random()*6.28,size:1.15})}}
@@ -96,7 +101,7 @@ new ResizeObserver(resize).observe(canvas);
 function draw(t){ctx.clearRect(0,0,W,H);const scale=Math.min(W/520,H/620),ox=(W-520*scale)/2,oy=(H-620*scale)/2;ctx.save();ctx.translate(ox,oy);ctx.scale(scale,scale);const c=configs[selected],col=c.color;
  // floating neural filaments behind character
  for(let j=0;j<18;j++){const x=25+j*28,y=130+Math.sin(t*.0005+j)*90;ctx.strokeStyle=col+'22';ctx.beginPath();ctx.moveTo(x,y);ctx.bezierCurveTo(x+70,y-80,x-40,y+140,x+55,y+270);ctx.stroke()}
- for(const p of particles){const pulse=.5+.5*Math.sin(t*.002+p.p),drift=Math.sin(t*.0008+p.p)*1.6;ctx.globalAlpha=.34+pulse*.62;ctx.fillStyle=p.kind==='hair'?col:p.kind==='lip'?'#ffe0ef':p.kind==='eye'?'#ffffff':p.kind==='body'?col:'#dffaff';ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=3+pulse*5;ctx.beginPath();ctx.arc(p.x+drift,p.y,p.size*(.7+pulse*.55),0,Math.PI*2);ctx.fill()}
+ for(const p of particles){const pulse=.5+.5*Math.sin(t*.002+p.p),drift=Math.sin(t*.0008+p.p)*1.6;ctx.globalAlpha=.34+pulse*.62;ctx.fillStyle=p.kind==='hair'?col:p.kind==='sari'?'#c8f8ff':p.kind==='sariBorder'?'#fff0cf':p.kind==='jewel'?'#d9fbff':p.kind==='lip'?'#ffe0ef':p.kind==='eye'?'#ffffff':p.kind==='body'?col:'#dffaff';ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=3+pulse*5;ctx.beginPath();ctx.arc(p.x+drift,p.y,p.size*(.7+pulse*.55),0,Math.PI*2);ctx.fill()}
  // speaking mouth opens rhythmically; expression modifies resting curve
  const open=speaking?(3+Math.abs(Math.sin(t*.018))*13):expression==='happy'?4:1.5;
  ctx.globalAlpha=.9;ctx.strokeStyle='#f4ffff';ctx.lineWidth=2.2;ctx.shadowColor=col;ctx.shadowBlur=12;ctx.beginPath();ctx.moveTo(237,cySafe());ctx.quadraticCurveTo(260,cySafe()+open,283,cySafe());ctx.stroke();
@@ -104,9 +109,9 @@ function draw(t){ctx.clearRect(0,0,W,H);const scale=Math.min(W/520,H/620),ox=(W-
  ctx.restore();requestAnimationFrame(draw)}
 function cySafe(){return 299}
 requestAnimationFrame(draw);resize();
-function applyPrompt(){const p=document.getElementById('prompt').value.toLowerCase();if(!p.trim()){status.textContent='Write a character description first.';return}const c=configs[selected],cfg=custom[selected]||{};cfg.hair=/short hair|bob cut|pixie/.test(p)?'short':/long hair|long-haired/.test(p)?'long':cfg.hair||c.hair;
+function applyPrompt(){const p=document.getElementById('prompt').value.toLowerCase();if(!p.trim()){status.textContent='Write a character description first.';return}const c=configs[selected],cfg=custom[selected]||{};cfg.hair=/short hair|bob cut|pixie/.test(p)?'short':/long hair|long-haired/.test(p)?'long':cfg.hair||c.hair;\n if(/saree|sari|শাড়ি/.test(p)){cfg.saree=true;}
  if(/silver|white hair|platinum/.test(p))c.color='#dffaff';else if(/pink|rose/.test(p))c.color='#ffadd5';else if(/purple|violet/.test(p))c.color='#c49aff';else if(/blue|cyan/.test(p))c.color='#79dfff';else if(/black hair|dark hair/.test(p))c.color='#9aa9c8';
- if(/happy|smil/.test(p))expression='happy';else if(/sad/.test(p))expression='sad';else if(/confident|bold/.test(p))expression='confident';else if(/curious/.test(p))expression='curious';custom[selected]=cfg;document.getElementById('emotion').value=expression;status.textContent='Prompt applied to '+c.name+'. Particle appearance updated.';makeParticles();renderGallery()}
+ if(/happy|smil/.test(p))expression='happy';else if(/sad/.test(p))expression='sad';else if(/confident|bold/.test(p))expression='confident';else if(/curious/.test(p))expression='curious';custom[selected]=cfg;document.getElementById('emotion').value=expression;status.textContent='Prompt applied to '+c.name+'. Long flowing hair and saree details updated.';makeParticles();renderGallery()}
 document.getElementById('apply').onclick=applyPrompt;
 document.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{const p=document.getElementById('prompt');p.value=(p.value+' '+ch.dataset.prompt).trim()});
 document.getElementById('speak').onclick=()=>{const text=document.getElementById('speech').value.trim();if(!text)return;if(!window.speechSynthesis){status.textContent='Speech synthesis is unavailable in this browser.';return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const bn=/[\u0980-\u09FF]/.test(text);u.lang=bn?'bn-BD':'en-US';const voice=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith(bn?'bn':'en'));if(voice)u.voice=voice;u.rate=.94;u.pitch=1.05;u.onstart=()=>{speaking=true;orb.classList.add('active');status.textContent=configs[selected].name+' is speaking…'};u.onend=()=>{speaking=false;orb.classList.remove('active');status.textContent='Speech finished.'};u.onerror=()=>{speaking=false;orb.classList.remove('active');status.textContent='Voice could not start. Check device voice settings.'};speechSynthesis.speak(u)};
