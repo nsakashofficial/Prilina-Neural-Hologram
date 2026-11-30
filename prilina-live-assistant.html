@@ -466,7 +466,30 @@ body{display:block!important;background-color:#03090d!important;background-image
   document.getElementById('who').textContent='V4 ORIGINAL';
  }
  let previous=new Float32Array(count*3);make(0);positions.set(targets);previous.set(targets);geo.attributes.position.needsUpdate=true;
- function select(id){if(id===identity)return;previous.set(positions);identity=id;const original=document.getElementById('prilinaOriginal');const canvasEl=document.getElementById('avatar');if(id===5){faceModel.visible=false;v4CharacterModel.visible=false;canvasEl.style.opacity='0';original.classList.add('active');document.getElementById('who').textContent=names[5];morph=1;return;}original.classList.remove('active');canvasEl.style.opacity='1';faceModel.visible=true;v4CharacterModel.visible=false;make(id);morph=0}
+ const humanTargets=new Float32Array(count*3),voiceTargets=new Float32Array(count*3);
+ humanTargets.set(targets);
+ // Hybrid voice form: four interwoven particle geometries — vortex, crystal, sonic rings and neural web.
+ for(let i=0;i<count;i++){
+  const k=i*3,kind=i%4,u=(i+.5)/count,a=i*2.3999632297,randN=Math.sin(i*127.1)*.5+.5;
+  let x=0,y=0,z=0;
+  if(kind===0){const r=.32+u*.95,ang=a+u*18*Math.PI;x=Math.cos(ang)*r;y=Math.sin(ang)*r;z=Math.sin(u*22+a*.13)*.48;}
+  else if(kind===1){const face=Math.floor(randN*6),v=((i*0.61803398875)%1)*2-1,w=((i*0.754877666)%1)*2-1;const q=.92;x=(face===0?1:face===1?-1:v)*q;y=(face===2?1:face===3?-1:w)*q;z=(face===4?1:face===5?-1:Math.sin(a))*q;}
+  else if(kind===2){const ring=1+Math.floor(randN*3),ang=a;x=Math.cos(ang)*(.34+ring*.23);y=Math.sin(ang)*(.34+ring*.23);z=Math.sin(a*.27)*.12;}
+  else{const r=.25+randN*.88;x=Math.cos(a)*r;y=Math.sin(a*1.31)*r;z=Math.cos(a*.73)*r*.58;}
+  const scale=kind===1?.78:1;voiceTargets[k]=x*scale;voiceTargets[k+1]=y*scale;voiceTargets[k+2]=z*scale;
+ }
+ let voiceForm=false,userAudioLevel=0;
+ function setUserSpeaking(active,level=0){
+  const next=!!active;userAudioLevel=Math.max(0,Math.min(1,Number(level)||0));
+  if(next===voiceForm)return;
+  previous.set(positions);voiceForm=next;
+  const original=document.getElementById('prilinaOriginal'),canvasEl=document.getElementById('avatar');
+  if(next){original.classList.remove('active');canvasEl.style.opacity='1';faceModel.visible=false;v4CharacterModel.visible=false;targets.set(voiceTargets);}
+  else if(identity===5){canvasEl.style.opacity='0';original.classList.add('active');document.getElementById('who').textContent=names[5];}
+  else{original.classList.remove('active');canvasEl.style.opacity='1';faceModel.visible=true;v4CharacterModel.visible=false;targets.set(humanTargets);}
+  morph=0;
+ }
+ function select(id){if(id===identity)return;previous.set(positions);identity=id;const original=document.getElementById('prilinaOriginal');const canvasEl=document.getElementById('avatar');if(voiceForm){voiceForm=false;userAudioLevel=0;}if(id===5){faceModel.visible=false;v4CharacterModel.visible=false;canvasEl.style.opacity='0';original.classList.add('active');document.getElementById('who').textContent=names[5];morph=1;return;}original.classList.remove('active');canvasEl.style.opacity='1';faceModel.visible=true;v4CharacterModel.visible=false;make(id);humanTargets.set(targets);morph=0}
  function resize(){let w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();let mobile=w<600;camera.position.z=mobile?7.5:7.8;root.scale.setScalar(mobile?1.13:1.04)}
  addEventListener('resize',resize);resize();
  const bars=document.getElementById('bars');for(let i=0;i<9;i++){let e=document.createElement('i');e.style.animationDelay=(i*.06)+'s';bars.appendChild(e)}
@@ -485,15 +508,17 @@ body{display:block!important;background-color:#03090d!important;background-image
  }
  window.PrilinaHologram={
   selectCharacter(id){const n=Math.max(0,Math.min(5,Number(id)||0));select(n);return n},
+  setUserSpeaking(active,level=0){setUserSpeaking(active,level)},
+  setUserAudioLevel(level){userAudioLevel=Math.max(0,Math.min(1,Number(level)||0));if(userAudioLevel>.045)setUserSpeaking(true,userAudioLevel);},
   setAudioLevel(level){applyMouth(level)},
   setViseme(name,intensity=1){manualViseme=String(name||'sil').toLowerCase();manualAmount=clamp(intensity);ttsLevel=Math.max(ttsLevel,manualAmount*.72)},
-  setSpeaking(active){speaking=!!active;if(!speaking){ttsLevel=0;manualAmount=0;manualViseme='sil'}},
+  setSpeaking(active){speaking=!!active;if(speaking)setUserSpeaking(false);else{ttsLevel=0;manualAmount=0;manualViseme='sil';}},
   setListening(active){listening=!!active;document.getElementById('state').textContent=listening?'LISTENING':'PRILINA IS STANDING BY';},
   setMode(mode){setMode(mode)},
   connectAudioElement(el){
    try{if(!audioContext)audioContext=new (window.AudioContext||window.webkitAudioContext)();if(!el.__prilinaSource)el.__prilinaSource=audioContext.createMediaElementSource(el);analyser=audioContext.createAnalyser();analyser.fftSize=256;el.__prilinaSource.connect(analyser);analyser.connect(audioContext.destination);audioData=new Uint8Array(analyser.frequencyBinCount);audioContext.resume();speaking=true;return true}catch(e){console.warn('Prilina audio analyser connection failed',e);return false}
   },
-  stop(){speaking=false;listening=false;ttsLevel=0;manualAmount=0;manualViseme='sil'}
+  stop(){speaking=false;listening=false;ttsLevel=0;manualAmount=0;manualViseme='sil';setUserSpeaking(false)}
  };
  window.dispatchEvent(new CustomEvent('prilina-avatar-ready'));
  function setMode(mode){
@@ -517,7 +542,7 @@ body{display:block!important;background-color:#03090d!important;background-image
  modeClassic.onclick=()=>{modeClassic.classList.add('active');modeNew.classList.remove('active');setMode('classic')};
  document.getElementById('mic').onclick=()=>{listening=!listening;speaking=false;setMode(listening?'listening':'new');document.getElementById('state').textContent=listening?'LISTENING FOR YOUR VOICE':'PRILINA IS STANDING BY'};
  document.getElementById('power').onclick=()=>{window.PrilinaHologram.stop();setMode('new');document.getElementById('state').textContent='HOLOGRAM LINK STANDBY'};
- function frame(now){requestAnimationFrame(frame);let t=now*.001;if(morph<1)morph=Math.min(1,morph+.022);
+ function frame(now){requestAnimationFrame(frame);let t=now*.001;if(morph<1)morph=Math.min(1,morph+.022);if(voiceForm)root.rotation.y=Math.sin(t*.7)*.12+userAudioLevel*.35;
   if(analyser&&audioData){analyser.getByteTimeDomainData(audioData);let sum=0;for(let i=0;i<audioData.length;i++){let q=(audioData[i]-128)/128;sum+=q*q}ttsLevel=clamp(Math.sqrt(sum/audioData.length)*5);if(ttsLevel>.025)speaking=true;else if(ttsLevel<.012)speaking=false}
   else if(!speaking)ttsLevel*=.82;
   if(speaking&&!analyser&&manualViseme==='sil')ttsLevel=Math.max(ttsLevel,.08+.10*(.5+.5*Math.sin(t*13)));
@@ -525,7 +550,7 @@ body{display:block!important;background-color:#03090d!important;background-image
   headMotion.rotation.y=Math.sin(t*.34)*.055+Math.sin(t*.91)*.012;headMotion.rotation.x=Math.sin(t*.55)*.018+(speaking?Math.sin(t*3)*.008:0);headMotion.position.y=Math.sin(t*1.15)*.018;
   hairGroup.rotation.z=Math.sin(t*.72)*.025+Math.sin(t*1.31)*.009;hairGroup.rotation.x=Math.sin(t*.83)*.018;v4CharacterModel.rotation.y=Math.sin(t*.34)*.045;v4CharacterModel.rotation.z=Math.sin(t*.3)*.012;if(typeof v4HairGroup!=='undefined'){v4HairGroup.rotation.z=Math.sin(t*.72)*.012+Math.sin(t*1.1)*.006;v4HairGroup.rotation.x=Math.sin(t*.83)*.009;}
   const p=geo.attributes.position.array;
-  for(let i=0;i<count;i++){let k=i*3,f=morph,drift=Math.sin(t*1.15+i*.013)*.012,breath=Math.sin(t*1.25)*.025;p[k]=previous[k]+(targets[k]-previous[k])*f+drift;const mouthLandmark=Math.abs(targets[k])<.205&&targets[k+1]>.055&&targets[k+1]<.22;const lipMotion=mouthLandmark?mouthParticleOpen*(.018+Math.sin(t*18)*.006):0;p[k+1]=previous[k+1]+(targets[k+1]-previous[k+1])*f+breath+Math.sin(t+i*.02)*.008+lipMotion;p[k+2]=previous[k+2]+(targets[k+2]-previous[k+2])*f+Math.sin(t*1.4+i*.018)*.022}
+  for(let i=0;i<count;i++){let k=i*3,f=morph,drift=Math.sin(t*1.15+i*.013)*.012,breath=Math.sin(t*1.25)*.025;const voicePulse=voiceForm?(1+userAudioLevel*.45+Math.sin(t*9+i*.03)*(.025+userAudioLevel*.06)):1;p[k]=(previous[k]+(targets[k]-previous[k])*f+drift)*voicePulse;const mouthLandmark=Math.abs(targets[k])<.205&&targets[k+1]>.055&&targets[k+1]<.22;const lipMotion=mouthLandmark?mouthParticleOpen*(.018+Math.sin(t*18)*.006):0;p[k+1]=(previous[k+1]+(targets[k+1]-previous[k+1])*f+breath+Math.sin(t+i*.02)*.008+lipMotion)*voicePulse;p[k+2]=(previous[k+2]+(targets[k+2]-previous[k+2])*f+Math.sin(t*1.4+i*.018)*.022)*voicePulse}
   geo.attributes.position.needsUpdate=true;root.rotation.y=Math.sin(t*.22)*.045;root.rotation.z=Math.sin(t*.3)*.012;renderer.render(scene,camera)
  }
  try {
@@ -551,7 +576,7 @@ body{display:block!important;background-color:#03090d!important;background-image
   if(active){const a=api();if(a&&a.stop)await a.stop();setState(false);window.PrilinaHologram?.stop();return;}
   setState(true);window.dispatchEvent(new CustomEvent('prilina-live-start'));
   const a=api();
-  if(a&&typeof a.start==='function'){try{await a.start({language:'bn-BD',onUserSpeech:(t)=>show('তুমি: '+t),onAssistantSpeech:(t)=>show('Prilina: '+t),onAudioLevel:(v)=>window.PrilinaHologram?.setAudioLevel(v),onSpeaking:(v)=>window.PrilinaHologram?.setSpeaking(v)});}catch(e){setState(false);hint.textContent='Live agent connection failed. Check API/backend configuration.';}}
+  if(a&&typeof a.start==='function'){try{await a.start({language:'bn-BD',onUserSpeech:(t)=>{show('তুমি: '+t);window.PrilinaHologram?.setUserSpeaking(true);},onAssistantSpeech:(t)=>{show('Prilina: '+t);window.PrilinaHologram?.setUserSpeaking(false);},onUserAudioLevel:(v)=>window.PrilinaHologram?.setUserAudioLevel(v),onAudioLevel:(v)=>window.PrilinaHologram?.setAudioLevel(v),onSpeaking:(v)=>window.PrilinaHologram?.setSpeaking(v)});}catch(e){setState(false);hint.textContent='Live agent connection failed. Check API/backend configuration.';}}
   else{hint.textContent='UI is ready. Connect your Gemini Live API agent through window.PrilinaLiveAgent.start().';}
  });
  end.addEventListener('click',async()=>{const a=api();if(a&&a.stop)await a.stop();setState(false);window.PrilinaHologram?.stop();window.dispatchEvent(new CustomEvent('prilina-live-stop'));});
@@ -560,6 +585,8 @@ body{display:block!important;background-color:#03090d!important;background-image
  window.addEventListener('prilina-live-transcript',e=>show(e.detail?.text||''));
  window.addEventListener('prilina-live-audio-level',e=>window.PrilinaHologram?.setAudioLevel(e.detail?.level||0));
  window.addEventListener('prilina-live-speaking',e=>window.PrilinaHologram?.setSpeaking(!!e.detail?.active));
+ window.addEventListener('prilina-live-user-speaking',e=>window.PrilinaHologram?.setUserSpeaking(!!e.detail?.active,e.detail?.level||0));
+ window.addEventListener('prilina-live-user-audio-level',e=>window.PrilinaHologram?.setUserAudioLevel(e.detail?.level||0));
 })();
 </script>
 
