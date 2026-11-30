@@ -72,6 +72,16 @@ body{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 4
 @media(min-width:761px){.live-dock{left:24px;right:24px;bottom:16px}.live-head{top:18px}.visual{min-height:500px}}
 
 
+
+#prilinaOriginal{display:none;position:absolute;z-index:3;left:50%;top:39%;transform:translate(-50%,-50%);width:min(78vw,420px);height:min(58vh,570px);pointer-events:none;filter:drop-shadow(0 0 13px #52eaff88)}
+#prilinaOriginal svg{width:100%;height:100%;overflow:visible}
+#prilinaOriginal svg g{filter:drop-shadow(0 0 5px #48dcff)}
+#prilinaOriginal.active{display:block;animation:prilinaAppear .65s ease both}
+@keyframes prilinaAppear{from{opacity:0;transform:translate(-50%,-47%) scale(.94)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.char-chip[data-character="6"]{border-color:#a78bfa;color:#d8c8ff}
+.char-chip[data-character="6"].active{background:#39265b;color:#fff;box-shadow:0 0 16px #a78bfa88}
+@media(max-height:700px){#prilinaOriginal{height:49vh;top:37%}}
+
 /* REFERENCE LOOK: FULL-SCREEN PARTICLE PORTRAIT + RADAR */
 html,body{background:#03090d!important}
 body{display:block!important;background-color:#03090d!important;background-image:linear-gradient(rgba(60,116,132,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(60,116,132,.075) 1px,transparent 1px),radial-gradient(ellipse at 50% 39%,#0b2633 0%,#061219 42%,#02070b 100%)!important;background-size:60px 60px,60px 60px,100% 100%!important}
@@ -128,10 +138,40 @@ body{display:block!important;background-color:#03090d!important;background-image
  </aside>
  <main class="right">
   <div class="toolbar"><div class="modeSwitch"><button class="active" id="newMode">new</button><button id="classicMode">classic</button></div><button class="gear" id="settings" aria-label="Settings">⚙</button></div>
-  <section class="visual"><canvas id="avatar"></canvas><div class="scan"></div><div class="caption">PARTICLE MATRIX / LIVE RENDER</div><div class="identity"><strong id="who">A U R A</strong><small>FEMALE NEURAL HOLOGRAM</small></div><div class="status"><button id="mic" aria-label="Microphone">♩</button><span class="bars" id="bars"></span><span id="state">PRILINA IS STANDING BY</span><button id="power" aria-label="Power">⏻</button></div><div class="live-head"><b>PRILINA · LIVE COMPANION</b><small>NEURAL HOLOGRAM VOICE INTERFACE</small></div>
+  <section class="visual"><canvas id="avatar"></canvas><div id="prilinaOriginal" aria-label="Original Prilina hologram character"><svg viewBox="0 0 420 570" role="img" aria-label="Stylized luminous holographic female face and shoulders">
+<defs>
+ <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8ffff"/><stop offset=".35" stop-color="#72f6ff"/><stop offset=".72" stop-color="#648dff"/><stop offset="1" stop-color="#d5aaff"/></linearGradient>
+ <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9ffff"/><stop offset=".45" stop-color="#4b9dff"/><stop offset="1" stop-color="#b18cff"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g fill="none" stroke="url(#skin)" stroke-width="2" filter="url(#glow)">
+ <path d="M210 55 C130 55 105 120 111 220 C115 300 151 344 210 354 C269 344 305 300 309 220 C315 120 290 55 210 55Z" fill="#42dfff" fill-opacity=".08"/>
+ <path d="M112 187 C76 80 142 24 216 30 C296 25 343 105 308 211 C298 135 274 91 235 82 C196 126 156 132 112 187Z" fill="url(#hair)" fill-opacity=".22"/>
+ <path d="M115 179 C75 260 99 343 152 371 M305 179 C345 260 321 343 268 371" stroke-width="5"/>
+ <path d="M147 202 Q177 183 199 204 M221 204 Q247 183 273 202" stroke-width="3"/>
+ <path d="M155 222 Q177 235 198 222 M222 222 Q244 235 265 222" stroke-width="2"/>
+ <path d="M210 218 L201 267 Q210 277 220 267" stroke-width="2"/>
+ <path d="M180 300 Q210 315 240 300" stroke-width="3"/>
+ <path d="M178 348 L174 390 Q210 419 246 390 L242 348"/>
+ <path d="M174 386 Q116 392 82 451 L55 535 M246 386 Q304 392 338 451 L365 535" stroke-width="4"/>
+ <path d="M55 535 Q210 565 365 535" stroke-width="3"/>
+ <path d="M130 125 Q210 4 290 125 M120 152 Q210 44 300 152" stroke-dasharray="4 8" opacity=".7"/>
+</g>
+<g id="eyes-open" fill="#bfffff" filter="url(#glow)">
+ <ellipse cx="177" cy="222" rx="9" ry="5" fill="#06172b" stroke="#a9fbff" stroke-width="1.5"/>
+ <ellipse cx="243" cy="222" rx="9" ry="5" fill="#06172b" stroke="#a9fbff" stroke-width="1.5"/>
+ <circle cx="178" cy="222" r="3.5"/><circle cx="242" cy="222" r="3.5"/>
+ <circle cx="179" cy="220.5" r="1.1" fill="#fff"/><circle cx="243" cy="220.5" r="1.1" fill="#fff"/>
+</g>
+<g id="eyes-closed" fill="none" stroke="#bfffff" stroke-width="3" stroke-linecap="round" filter="url(#glow)">
+ <path d="M165 223 Q177 231 189 223 M231 223 Q243 231 255 223"/>
+</g>
+<g fill="#a9fbff" filter="url(#glow)"><circle cx="210" cy="277" r="3"/><circle cx="210" cy="365" r="3"/></g>
+<g stroke="#72f6ff" stroke-width="1" opacity=".55"><path d="M105 220H315M120 260H300M140 300H280M160 340H260" stroke-dasharray="2 7"/></g>
+</svg></div><div class="scan"></div><div class="caption">PARTICLE MATRIX / LIVE RENDER</div><div class="identity"><strong id="who">A U R A</strong><small>FEMALE NEURAL HOLOGRAM</small></div><div class="status"><button id="mic" aria-label="Microphone">♩</button><span class="bars" id="bars"></span><span id="state">PRILINA IS STANDING BY</span><button id="power" aria-label="Power">⏻</button></div><div class="live-head"><b>PRILINA · LIVE COMPANION</b><small>NEURAL HOLOGRAM VOICE INTERFACE</small></div>
 <div class="live-dock" id="liveDock">
  <div class="character-row" aria-label="Choose hologram character">
-  <button class="char-chip active" data-character="0">AURA</button><button class="char-chip" data-character="1">NYX</button><button class="char-chip" data-character="2">LYRA</button><button class="char-chip" data-character="3">MIRA</button><button class="char-chip" data-character="4">ELARA</button><button class="char-chip" data-character="5">V4</button>
+  <button class="char-chip active" data-character="0">AURA</button><button class="char-chip" data-character="1">NYX</button><button class="char-chip" data-character="2">LYRA</button><button class="char-chip" data-character="3">MIRA</button><button class="char-chip" data-character="4">ELARA</button><button class="char-chip" data-character="5">V4</button><button class="char-chip" data-character="6">PRILINA</button>
  </div>
  <div class="live-controls"><button class="live-mic" id="liveMic" aria-label="Start live voice">🎙</button><div class="live-copy"><b id="liveTitle">READY TO TALK</b><span id="liveHint">Tap microphone to connect your Prilina live agent</span></div><button class="live-end" id="liveEnd" aria-label="End session">■</button></div>
  <div class="live-transcript" id="liveTranscript" aria-live="polite"></div>
@@ -276,7 +316,7 @@ body{display:block!important;background-color:#03090d!important;background-image
  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(positions,3));geo.setAttribute('color',new THREE.BufferAttribute(colors,3));
  const material=new THREE.PointsMaterial({size:.023,vertexColors:true,transparent:true,opacity:.82,depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:true});
  root.add(new THREE.Points(geo,material));
- const names=['A U R A','N Y X','L Y R A','M I R A','E L A R A','V4 ORIGINAL'],palette=[0x69dcff,0x4a9dff,0x8eeaff,0x8ce9ff,0x66cfff,0x9af5ff];
+ const names=['A U R A','N Y X','L Y R A','M I R A','E L A R A','V4 ORIGINAL','P R I L I N A'],palette=[0x69dcff,0x4a9dff,0x8eeaff,0x8ce9ff,0x66cfff,0x9af5ff];
  let identity=0,morph=1,speaking=false,listening=false;
  const rand=(a,b)=>a+Math.random()*(b-a),put=(a,i,x,y,z)=>{a[i*3]=x;a[i*3+1]=y;a[i*3+2]=z};
  function ellipsoid(cx,cy,cz,rx,ry,rz){let u=Math.random()*Math.PI*2,v=Math.acos(rand(-1,1));return[cx+rx*Math.sin(v)*Math.cos(u),cy+ry*Math.cos(v),cz+rz*Math.sin(v)*Math.sin(u)]}
@@ -426,7 +466,7 @@ body{display:block!important;background-color:#03090d!important;background-image
   document.getElementById('who').textContent='V4 ORIGINAL';
  }
  let previous=new Float32Array(count*3);make(0);positions.set(targets);previous.set(targets);geo.attributes.position.needsUpdate=true;
- function select(id){if(id===identity)return;previous.set(positions);identity=id;const useV4=(id===5);faceModel.visible=!useV4;v4CharacterModel.visible=useV4;if(useV4)makeV4();else make(id);morph=0}
+ function select(id){if(id===identity)return;previous.set(positions);identity=id;const original=document.getElementById('prilinaOriginal');const canvasEl=document.getElementById('avatar');if(id===6){faceModel.visible=false;v4CharacterModel.visible=false;canvasEl.style.opacity='0';original.classList.add('active');document.getElementById('who').textContent=names[6];morph=1;return;}original.classList.remove('active');canvasEl.style.opacity='1';const useV4=(id===5);faceModel.visible=!useV4;v4CharacterModel.visible=useV4;if(useV4)makeV4();else make(id);morph=0}
  function resize(){let w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();let mobile=w<600;camera.position.z=mobile?7.5:7.8;root.scale.setScalar(mobile?1.13:1.04)}
  addEventListener('resize',resize);resize();
  const bars=document.getElementById('bars');for(let i=0;i<9;i++){let e=document.createElement('i');e.style.animationDelay=(i*.06)+'s';bars.appendChild(e)}
@@ -444,7 +484,7 @@ body{display:block!important;background-color:#03090d!important;background-image
   ttsLevel=clamp(level);if(viseme){manualViseme=String(viseme).toLowerCase();manualAmount=ttsLevel}
  }
  window.PrilinaHologram={
-  selectCharacter(id){const n=Math.max(0,Math.min(5,Number(id)||0));select(n);return n},
+  selectCharacter(id){const n=Math.max(0,Math.min(6,Number(id)||0));select(n);return n},
   setAudioLevel(level){applyMouth(level)},
   setViseme(name,intensity=1){manualViseme=String(name||'sil').toLowerCase();manualAmount=clamp(intensity);ttsLevel=Math.max(ttsLevel,manualAmount*.72)},
   setSpeaking(active){speaking=!!active;if(!speaking){ttsLevel=0;manualAmount=0;manualViseme='sil'}},
