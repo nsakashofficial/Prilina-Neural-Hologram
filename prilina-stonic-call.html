@@ -621,10 +621,10 @@ body{display:block!important;background-image:linear-gradient(rgba(35,100,112,.0
  window.PrilinaHologram={
   selectCharacter(id){const n=Math.max(0,Math.min(5,Number(id)||0));select(n);return n},
   setUserSpeaking(active,level=0){setUserSpeaking(active,level)},
-  setUserAudioLevel(level){userAudioLevel=Math.max(0,Math.min(1,Number(level)||0));if(userAudioLevel>.045)setUserSpeaking(true,userAudioLevel);},
+  setUserAudioLevel(level){userAudioLevel=Math.max(0,Math.min(1,Number(level)||0));if(userAudioLevel>.035)setUserSpeaking(true,userAudioLevel);else if(userAudioLevel<.012)setUserSpeaking(false,0);},
   setAudioLevel(level){applyMouth(level)},
   setViseme(name,intensity=1){manualViseme=String(name||'sil').toLowerCase();manualAmount=clamp(intensity);ttsLevel=Math.max(ttsLevel,manualAmount*.72)},
-  setSpeaking(active){speaking=!!active;if(speaking)setUserSpeaking(false);else{ttsLevel=0;manualAmount=0;manualViseme='sil';}},
+  setSpeaking(active){speaking=!!active;if(speaking){setUserSpeaking(false);document.getElementById('state').textContent='PRILINA IS SPEAKING';}else{ttsLevel=0;manualAmount=0;manualViseme='sil';}},
   setListening(active){listening=!!active;document.getElementById('state').textContent=listening?'LISTENING':'PRILINA IS STANDING BY';},
   setMode(mode){setMode(mode)},
   connectAudioElement(el){
