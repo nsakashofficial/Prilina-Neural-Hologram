@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030a10"><title>PRILINA — Neural Holographic Lab</title>
+<style>
+:root{--cyan:#42eaff;--blue:#438dff;--violet:#a88aff;--bg:#030a10;--muted:#78919b}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:#e8f8fc;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+body{background-image:linear-gradient(#1b48521c 1px,transparent 1px),linear-gradient(90deg,#1b48521c 1px,transparent 1px),radial-gradient(ellipse at 50% 44%,#0a2632 0%,#06121a 48%,#02070b 100%);background-size:38px 38px,38px 38px,auto}
+.app{height:100dvh;max-width:760px;margin:auto;position:relative;display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top)) 17px calc(14px + env(safe-area-inset-bottom));gap:12px}
+header{height:42px;display:flex;align-items:center;justify-content:space-between;flex:none}
+.brand{display:flex;align-items:center;gap:10px;font:600 13px ui-monospace,monospace;letter-spacing:.24em}.brand i{width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 15px var(--cyan)}
+.pill{font:10px ui-monospace,monospace;letter-spacing:.12em;color:#9bb4bd;border:1px solid #25434d;border-radius:30px;padding:7px 10px;background:#07151c}
+h1{font-size:clamp(20px,5vw,28px);font-weight:500;letter-spacing:.06em;margin:2px 0 0}.sub{font:10px ui-monospace,monospace;letter-spacing:.18em;color:#6f929e;margin-top:5px}
+.stage{position:relative;flex:1;min-height:260px;border:1px solid #1a4551;border-radius:24px;background:radial-gradient(ellipse at 50% 48%,#0c2a38a8,#06121b7a 55%,#02090e 100%);overflow:hidden;box-shadow:inset 0 0 55px #2ad8ed0a,0 18px 50px #0008}
+#viz{position:absolute;inset:0;width:100%;height:100%}
+.stage:before{content:"";position:absolute;inset:12px;border:1px solid #42eaff18;border-radius:18px;pointer-events:none}
+.corner{position:absolute;top:17px;left:18px;font:9px ui-monospace,monospace;letter-spacing:.2em;color:#7ea2ad}.corner.right{left:auto;right:18px;text-align:right}
+.core-label{position:absolute;left:0;right:0;bottom:18px;text-align:center;pointer-events:none}.core-label b{font:600 12px ui-monospace,monospace;letter-spacing:.3em}.core-label span{display:block;margin-top:5px;font:9px ui-monospace,monospace;letter-spacing:.16em;color:#76a1ad}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:none}
+.stat{border:1px solid #183b46;background:#06141cbd;border-radius:12px;padding:10px 11px;min-width:0}.stat small{display:block;font:8px ui-monospace,monospace;letter-spacing:.16em;color:#71909a}.stat strong{display:block;margin-top:5px;font:500 14px ui-monospace,monospace;color:#d9f8ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;flex:none}
+.mode{border:1px solid #21434e;background:#07151d;color:#8caab3;border-radius:10px;padding:10px 3px;font:9px ui-monospace,monospace;letter-spacing:.05em;min-width:0}
+.mode.active{color:#eaffff;border-color:#43dff1;background:#0a2933;box-shadow:0 0 18px #36d9eb22}
+.bottom{display:flex;align-items:center;gap:10px;flex:none}
+.mic{width:58px;height:58px;border:1px solid #42eaff9c;border-radius:50%;background:radial-gradient(circle,#0e3542,#071923);color:#bffaff;font-size:23px;box-shadow:0 0 24px #42eaff22;flex:none}
+.mic.active{background:#0c3940;box-shadow:0 0 26px #42eaff66;animation:ring 1.5s infinite}
+@keyframes ring{50%{box-shadow:0 0 0 8px #42eaff12,0 0 28px #42eaff77}}
+.voicecopy{flex:1;min-width:0}.voicecopy b{display:block;font:600 11px ui-monospace,monospace;letter-spacing:.14em}.voicecopy span{display:block;color:#78949e;font-size:10px;margin-top:5px;line-height:1.4}
+.end{border:1px solid #69303d;background:#32131d;color:#ff9eae;border-radius:12px;padding:12px 14px;font:10px ui-monospace,monospace;letter-spacing:.1em}
+.footer{font:8px ui-monospace,monospace;color:#52717b;letter-spacing:.12em;text-align:center;flex:none}
+@media(max-height:740px){.app{gap:8px;padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:calc(8px + env(safe-area-inset-bottom))}.stage{min-height:220px}.stat{padding:7px 9px}.mode{padding:8px 2px}.mic{width:50px;height:50px}}
+</style></head>
+<body><main class="app">
+<header><div class="brand"><i></i> PRILINA <span style="color:#56747f">/ NEURAL LAB</span></div><div class="pill" id="linkState">SYSTEM READY</div></header>
+<div><h1>Neural Holographic Engine</h1><div class="sub">MULTI-LAYER VOICE VISUALIZATION · REALTIME</div></div>
+<section class="stage"><canvas id="viz"></canvas><div class="corner" id="sceneName">01 / NEURAL CORE</div><div class="corner right" id="fps">LIVE RENDER<br>60 FPS TARGET</div><div class="core-label"><b id="coreTitle">NEURAL CONSCIOUSNESS</b><span id="coreSub">PARTICLE FIELD · SYNAPTIC FLOW</span></div></section>
+<section class="stats"><div class="stat"><small>INPUT LEVEL</small><strong id="inputStat">— dB</strong></div><div class="stat"><small>NEURAL NODES</small><strong id="nodeStat">1,248</strong></div><div class="stat"><small>VOICE STATE</small><strong id="stateStat">STANDBY</strong></div></section>
+<nav class="modes" aria-label="Hologram effects"><button class="mode active" data-mode="core">NEURAL CORE</button><button class="mode" data-mode="flow">PARTICLE FLOW</button><button class="mode" data-mode="tunnel">VOICE TUNNEL</button><button class="mode" data-mode="synapse">SYNAPSE GRID</button></nav>
+<div class="bottom"><button class="mic" id="mic" aria-label="Start microphone">⌁</button><div class="voicecopy"><b id="voiceTitle">VOICE ENGINE STANDBY</b><span id="voiceHint">Tap to visualize live microphone input</span></div><button class="end" id="stop">RESET</button></div>
+<div class="footer">PRILINA · NEURAL HOLOGRAPHIC VISUALIZATION MODULE</div>
+</main>
+<script>
+(()=>{
+const canvas=document.getElementById('viz'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
+let W=0,H=0,D=1,mode='core',level=0,target=0,phase=0,active=false,stream=null,ac=null,analyser=null,data=null,raf=0;
+const TAU=Math.PI*2,rand=(a,b)=>a+Math.random()*(b-a);
+let pts=[];
+function resize(){const r=canvas.getBoundingClientRect();D=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;canvas.width=W*D;canvas.height=H*D;ctx.setTransform(D,0,0,D,0,0);pts=Array.from({length:Math.max(400,Math.floor(W*H/230))},()=>({a:rand(0,TAU),r:Math.sqrt(Math.random()),z:rand(-1,1),s:rand(.45,1.7),p:rand(0,TAU)}));}
+new ResizeObserver(resize).observe(canvas);resize();
+function glow(x,y,r,color,alpha=1){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color.replace('ALPHA',alpha));g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();}
+function line(x1,y1,x2,y2,c,a=1,w=1){ctx.strokeStyle=c.replace('ALPHA',a);ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();}
+function drawCore(cx,cy,R,t){
+ glow(cx,cy,R*1.5,'rgba(32,190,230,ALPHA)',.12+level*.15);
+ for(let ring=0;ring<5;ring++){ctx.beginPath();ctx.ellipse(cx,cy,R*(.38+ring*.12),R*(.15+ring*.045),t*.12+ring*.4,0,TAU);ctx.strokeStyle='rgba(55,220,245,'+(.13+level*.13)+')';ctx.lineWidth=1;ctx.stroke();}
+ pts.forEach((p,i)=>{let a=p.a+t*(.08+p.s*.015),rr=R*(.18+p.r*.74)*(1+Math.sin(t*1.7+p.p)*(.018+level*.07));let x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr*.69+p.z*R*.08;let q=.35+p.s*.35+level*.4;ctx.fillStyle=i%9===0?'rgba(174,245,255,'+q+')':'rgba(50,190,255,'+q+')';ctx.beginPath();ctx.arc(x,y,p.s*(.65+level*1.8),0,TAU);ctx.fill();if(i%23===0){line(x,y,cx+Math.cos(a+.12)*rr*.92,cy+Math.sin(a+.12)*rr*.63,'rgba(70,225,255,ALPHA)',.2,.6);}});
+ for(let i=0;i<3;i++){let a=t*(.22+i*.07)+i*TAU/3,x=cx+Math.cos(a)*R*.42,y=cy+Math.sin(a)*R*.26;glow(x,y,18+level*22,'rgba(93,237,255,ALPHA)',.55);ctx.fillStyle='#bafaff';ctx.beginPath();ctx.arc(x,y,2.2+level*2,0,TAU);ctx.fill();}
+}
+function drawFlow(cx,cy,R,t){for(let k=0;k<7;k++){let y=cy+(k-3)*R*.19;ctx.beginPath();for(let x=-R;x<=R;x+=5){let yy=y+Math.sin(x*.018+t*1.5+k)*R*(.035+level*.16)+Math.sin(x*.043-t+k)*R*.018;if(x===-R)ctx.moveTo(cx+x,yy);else ctx.lineTo(cx+x,yy);}ctx.strokeStyle='rgba('+(k%2?62:40)+','+(k%2?160:220)+',255,'+(.2+level*.55)+')';ctx.lineWidth=k===3?2:1;ctx.shadowBlur=12;ctx.shadowColor='#28d9ff';ctx.stroke();ctx.shadowBlur=0;}
+ for(let i=0;i<180;i++){let x=((i*37+t*45)%(R*2))-R,y=cy+Math.sin(x*.018+t*1.4+i%9)*R*(.04+level*.2)+rand(-3,3);ctx.fillStyle='rgba(108,228,255,'+rand(.2,.85)+')';ctx.fillRect(cx+x,y,rand(1,2.4),rand(1,2.4));}}
+function drawTunnel(cx,cy,R,t){for(let k=0;k<9;k++){let z=(k/9+(t*.12)%1)%1,rr=R*(.12+z*.9),rot=t*.18+k*.12;ctx.beginPath();for(let j=0;j<=100;j++){let a=j/100*TAU,x=cx+Math.cos(a+rot)*rr,y=cy+Math.sin(a+rot)*rr*.62;if(!j)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.closePath();ctx.strokeStyle='rgba(53,208,255,'+(1-z)*.5+.12+')';ctx.lineWidth=1+z*.8;ctx.shadowBlur=12;ctx.shadowColor='#1ecbff';ctx.stroke();ctx.shadowBlur=0;}for(let i=0;i<90;i++){let a=i*2.399+t*.5,z=(i/90+(t*.22)%1)%1,rr=R*(.12+z*.9);ctx.fillStyle='rgba(130,236,255,'+(1-z)*.8+')';ctx.fillRect(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr*.62,2,2);}}
+function drawSynapse(cx,cy,R,t){let cols=11,rows=9,nodes=[];for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){let xx=cx+(x-(cols-1)/2)*R*.15,yy=cy+(y-(rows-1)/2)*R*.12;let pulse=(Math.sin(t*2+x*.8+y*.7)+1)/2;nodes.push({x:xx,y:yy,p:pulse});}nodes.forEach((n,i)=>{if(i%cols!==cols-1)line(n.x,n.y,nodes[i+1].x,nodes[i+1].y,'rgba(53,203,240,ALPHA)',.08+n.p*.22,1);if(i+cols<nodes.length)line(n.x,n.y,nodes[i+cols].x,nodes[i+cols].y,'rgba(53,203,240,ALPHA)',.06+n.p*.18,1);});nodes.forEach(n=>{glow(n.x,n.y,5+n.p*9,'rgba(39,211,255,ALPHA)',.13+n.p*.22);ctx.fillStyle='rgba(160,246,255,'+(.3+n.p*.7)+')';ctx.beginPath();ctx.arc(n.x,n.y,1.2+n.p*2.2,0,TAU);ctx.fill();});}
+function frame(ms){raf=requestAnimationFrame(frame);phase=ms*.001;level+=(target-level)*.14;if(!active)target=.08+Math.abs(Math.sin(phase*1.2))*.05;ctx.clearRect(0,0,W,H);let cx=W/2,cy=H*.48,R=Math.min(W*.42,H*.36);ctx.save();ctx.globalCompositeOperation='screen';if(mode==='core')drawCore(cx,cy,R,phase);if(mode==='flow')drawFlow(cx,cy,R,phase);if(mode==='tunnel')drawTunnel(cx,cy,R,phase);if(mode==='synapse')drawSynapse(cx,cy,R,phase);ctx.restore();for(let i=0;i<48;i++){let a=i/48*TAU,r=R*(.94+Math.sin(phase*1.5+i)*.015);let x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r*.68;ctx.fillStyle='rgba(53,216,239,'+(i%4===0?.8:.22)+')';ctx.fillRect(x-1,y-1,i%4===0?3:1, i%4===0?6:3);} $('inputStat').textContent=active?Math.round(-60+level*60)+' dB':'— dB';}
+function setMode(m){mode=m;document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));const names={core:['01 / NEURAL CORE','NEURAL CONSCIOUSNESS','PARTICLE FIELD · SYNAPTIC FLOW'],flow:['02 / PARTICLE FLOW','VOICE ENERGY STREAM','REALTIME FREQUENCY PARTICLES'],tunnel:['03 / VOICE TUNNEL','AUDIO RESONANCE','SPATIAL WAVE PROPAGATION'],synapse:['04 / SYNAPSE GRID','NEURAL CONNECTION MAP','NODE NETWORK · SIGNAL PATHWAYS']};$('sceneName').textContent=names[m][0];$('coreTitle').textContent=names[m][1];$('coreSub').textContent=names[m][2];}
+document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+async function start(){try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});ac=new (window.AudioContext||window.webkitAudioContext)();const src=ac.createMediaStreamSource(stream);analyser=ac.createAnalyser();analyser.fftSize=512;src.connect(analyser);data=new Uint8Array(analyser.frequencyBinCount);active=true;$('mic').classList.add('active');$('linkState').textContent='MIC CONNECTED';$('voiceTitle').textContent='LISTENING TO INPUT';$('voiceHint').textContent='Live microphone signal is driving the holographic field';$('stateStat').textContent='LISTENING';readAudio();window.dispatchEvent(new CustomEvent('prilina-neural-mic-start'));}catch(e){$('voiceTitle').textContent='MICROPHONE UNAVAILABLE';$('voiceHint').textContent='Allow microphone access in your browser, then try again.';}}
+function readAudio(){if(!active||!analyser)return;analyser.getByteTimeDomainData(data);let sum=0;for(let v of data){let q=(v-128)/128;sum+=q*q;}target=Math.min(1,Math.sqrt(sum/data.length)*5);if(target>.08)$('stateStat').textContent='VOICE ACTIVE';else $('stateStat').textContent='LISTENING';requestAnimationFrame(readAudio);}
+async function stop(){active=false;target=0;if(stream)stream.getTracks().forEach(t=>t.stop());if(ac)await ac.close();stream=null;ac=null;analyser=null;$('mic').classList.remove('active');$('linkState').textContent='SYSTEM READY';$('voiceTitle').textContent='VOICE ENGINE STANDBY';$('voiceHint').textContent='Tap to visualize live microphone input';$('stateStat').textContent='STANDBY';window.dispatchEvent(new CustomEvent('prilina-neural-mic-stop'));}
+$('mic').addEventListener('click',()=>active?stop():start());$('stop').addEventListener('click',stop);
+window.PrilinaNeuralLab={setLevel(v){target=Math.max(0,Math.min(1,Number(v)||0));},setMode,stop};
+window.addEventListener('prilina-live-user-speaking',e=>{if(e.detail?.level!=null)target=Math.min(1,e.detail.level);});
+window.addEventListener('prilina-live-speaking',e=>{$('stateStat').textContent=e.detail?.active?'PRILINA SPEAKING':'LISTENING';});
+requestAnimationFrame(frame);
+})();
+</script></body></html>
