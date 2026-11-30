@@ -78,7 +78,7 @@ body{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 4
 #prilinaOriginal svg g{filter:drop-shadow(0 0 5px #48dcff)}
 #prilinaOriginal.active{display:block;animation:prilinaAppear .65s ease both}
 @keyframes prilinaAppear{from{opacity:0;transform:translate(-50%,-47%) scale(.94)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
-.char-chip[data-character="6"]{border-color:#a78bfa;color:#d8c8ff}
+.char-chip[data-character="5"]{border-color:#a78bfa;color:#d8c8ff}
 .char-chip[data-character="6"].active{background:#39265b;color:#fff;box-shadow:0 0 16px #a78bfa88}
 @media(max-height:700px){#prilinaOriginal{height:49vh;top:37%}}
 
@@ -171,7 +171,7 @@ body{display:block!important;background-color:#03090d!important;background-image
 </svg></div><div class="scan"></div><div class="caption">PARTICLE MATRIX / LIVE RENDER</div><div class="identity"><strong id="who">A U R A</strong><small>FEMALE NEURAL HOLOGRAM</small></div><div class="status"><button id="mic" aria-label="Microphone">♩</button><span class="bars" id="bars"></span><span id="state">PRILINA IS STANDING BY</span><button id="power" aria-label="Power">⏻</button></div><div class="live-head"><b>PRILINA · LIVE COMPANION</b><small>NEURAL HOLOGRAM VOICE INTERFACE</small></div>
 <div class="live-dock" id="liveDock">
  <div class="character-row" aria-label="Choose hologram character">
-  <button class="char-chip active" data-character="0">AURA</button><button class="char-chip" data-character="1">NYX</button><button class="char-chip" data-character="2">LYRA</button><button class="char-chip" data-character="3">MIRA</button><button class="char-chip" data-character="4">ELARA</button><button class="char-chip" data-character="5">V4</button><button class="char-chip" data-character="6">PRILINA</button>
+  <button class="char-chip active" data-character="0">AURA</button><button class="char-chip" data-character="1">NYX</button><button class="char-chip" data-character="2">LYRA</button><button class="char-chip" data-character="3">MIRA</button><button class="char-chip" data-character="4">ELARA</button><button class="char-chip" data-character="5">PRILINA</button>
  </div>
  <div class="live-controls"><button class="live-mic" id="liveMic" aria-label="Start live voice">🎙</button><div class="live-copy"><b id="liveTitle">READY TO TALK</b><span id="liveHint">Tap microphone to connect your Prilina live agent</span></div><button class="live-end" id="liveEnd" aria-label="End session">■</button></div>
  <div class="live-transcript" id="liveTranscript" aria-live="polite"></div>
@@ -316,7 +316,7 @@ body{display:block!important;background-color:#03090d!important;background-image
  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(positions,3));geo.setAttribute('color',new THREE.BufferAttribute(colors,3));
  const material=new THREE.PointsMaterial({size:.023,vertexColors:true,transparent:true,opacity:.82,depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:true});
  root.add(new THREE.Points(geo,material));
- const names=['A U R A','N Y X','L Y R A','M I R A','E L A R A','V4 ORIGINAL','P R I L I N A'],palette=[0x69dcff,0x4a9dff,0x8eeaff,0x8ce9ff,0x66cfff,0x9af5ff];
+ const names=['A U R A','N Y X','L Y R A','M I R A','E L A R A','P R I L I N A'],palette=[0x69dcff,0x4a9dff,0x8eeaff,0x8ce9ff,0x66cfff,0x9af5ff];
  let identity=0,morph=1,speaking=false,listening=false;
  const rand=(a,b)=>a+Math.random()*(b-a),put=(a,i,x,y,z)=>{a[i*3]=x;a[i*3+1]=y;a[i*3+2]=z};
  function ellipsoid(cx,cy,cz,rx,ry,rz){let u=Math.random()*Math.PI*2,v=Math.acos(rand(-1,1));return[cx+rx*Math.sin(v)*Math.cos(u),cy+ry*Math.cos(v),cz+rz*Math.sin(v)*Math.sin(u)]}
@@ -466,7 +466,7 @@ body{display:block!important;background-color:#03090d!important;background-image
   document.getElementById('who').textContent='V4 ORIGINAL';
  }
  let previous=new Float32Array(count*3);make(0);positions.set(targets);previous.set(targets);geo.attributes.position.needsUpdate=true;
- function select(id){if(id===identity)return;previous.set(positions);identity=id;const original=document.getElementById('prilinaOriginal');const canvasEl=document.getElementById('avatar');if(id===6){faceModel.visible=false;v4CharacterModel.visible=false;canvasEl.style.opacity='0';original.classList.add('active');document.getElementById('who').textContent=names[6];morph=1;return;}original.classList.remove('active');canvasEl.style.opacity='1';const useV4=(id===5);faceModel.visible=!useV4;v4CharacterModel.visible=useV4;if(useV4)makeV4();else make(id);morph=0}
+ function select(id){if(id===identity)return;previous.set(positions);identity=id;const original=document.getElementById('prilinaOriginal');const canvasEl=document.getElementById('avatar');if(id===5){faceModel.visible=false;v4CharacterModel.visible=false;canvasEl.style.opacity='0';original.classList.add('active');document.getElementById('who').textContent=names[5];morph=1;return;}original.classList.remove('active');canvasEl.style.opacity='1';faceModel.visible=true;v4CharacterModel.visible=false;make(id);morph=0}
  function resize(){let w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();let mobile=w<600;camera.position.z=mobile?7.5:7.8;root.scale.setScalar(mobile?1.13:1.04)}
  addEventListener('resize',resize);resize();
  const bars=document.getElementById('bars');for(let i=0;i<9;i++){let e=document.createElement('i');e.style.animationDelay=(i*.06)+'s';bars.appendChild(e)}
@@ -484,7 +484,7 @@ body{display:block!important;background-color:#03090d!important;background-image
   ttsLevel=clamp(level);if(viseme){manualViseme=String(viseme).toLowerCase();manualAmount=ttsLevel}
  }
  window.PrilinaHologram={
-  selectCharacter(id){const n=Math.max(0,Math.min(6,Number(id)||0));select(n);return n},
+  selectCharacter(id){const n=Math.max(0,Math.min(5,Number(id)||0));select(n);return n},
   setAudioLevel(level){applyMouth(level)},
   setViseme(name,intensity=1){manualViseme=String(name||'sil').toLowerCase();manualAmount=clamp(intensity);ttsLevel=Math.max(ttsLevel,manualAmount*.72)},
   setSpeaking(active){speaking=!!active;if(!speaking){ttsLevel=0;manualAmount=0;manualViseme='sil'}},
