@@ -782,4 +782,31 @@ html.prilina-engine-fallback #who{visibility:visible!important}
 })();
 </script>
 
+
+<script>
+(() => {
+ const names=['A U R A','N Y X','L Y R A','M I R A','E L A R A','P R I L I N A'];
+ const filters=['hue-rotate(0deg) saturate(1.25)','hue-rotate(55deg) saturate(1.45)','hue-rotate(105deg) saturate(1.35)','hue-rotate(155deg) saturate(1.4)','hue-rotate(220deg) saturate(1.5)','hue-rotate(275deg) saturate(1.25)'];
+ const picker=document.getElementById('characterPicker');
+ const who=document.getElementById('who');
+ const art=document.getElementById('prilinaOriginal');
+ function showFallbackCharacter(id){
+  document.documentElement.classList.add('prilina-engine-fallback');
+  const n=Math.max(0,Math.min(5,Number(id)||0));
+  if(who) who.textContent=names[n];
+  if(art) art.style.filter='drop-shadow(0 0 16px #52eaff88) '+filters[n];
+  if(picker) picker.querySelectorAll('.char-chip').forEach((b)=>b.classList.toggle('active',Number(b.dataset.character)===n));
+  const mode=document.getElementById('modeCaption');
+  if(mode) mode.textContent='HUMAN FORM · '+names[n].replaceAll(' ','');
+ }
+ if(picker){
+  picker.querySelectorAll('.char-chip').forEach((b)=>b.addEventListener('click',()=>{
+   if(!window.PrilinaHologramReady) showFallbackCharacter(b.dataset.character);
+  }));
+ }
+ window.addEventListener('prilina-hologram-rendering',()=>document.documentElement.classList.remove('prilina-engine-fallback'));
+ window.addEventListener('error',()=>{if(!window.PrilinaHologramReady)showFallbackCharacter(5)},true);
+ setTimeout(()=>{if(!window.PrilinaHologramReady)showFallbackCharacter(5)},10500);
+})();
+</script>
 </body></html>
