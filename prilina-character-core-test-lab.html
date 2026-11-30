@@ -76,7 +76,7 @@ body{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 4
 #prilinaOriginal{display:none;position:absolute;z-index:3;left:50%;top:39%;transform:translate(-50%,-50%);width:min(78vw,420px);height:min(58vh,570px);pointer-events:none;filter:drop-shadow(0 0 13px #52eaff88)}
 #prilinaOriginal svg{width:100%;height:100%;overflow:visible}
 #prilinaOriginal svg g{filter:drop-shadow(0 0 5px #48dcff)}
-#prilinaOriginal.active{display:block;animation:prilinaAppear .18s ease-out both}
+#prilinaOriginal.active{display:block;animation:prilinaAppear .12s ease-out both}
 @keyframes prilinaAppear{from{opacity:0;transform:translate(-50%,-47%) scale(.94)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 .char-chip[data-character="5"]{border-color:#a78bfa;color:#d8c8ff}
 .char-chip[data-character="5"].active{background:#39265b;color:#fff;box-shadow:0 0 16px #a78bfa88}
@@ -298,14 +298,14 @@ body{display:block!important;background-image:linear-gradient(rgba(35,100,112,.0
  if(!window.THREE){loading.textContent='NEURAL ENGINE OFFLINE · CHECK CONNECTION';return}
  let renderer;
  try {
-  renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
+  renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:false,powerPreference:'low-power'});
  } catch(error) {
   console.error('Prilina hologram WebGL initialization failed:',error);
   loading.textContent='HOLOGRAM NEEDS WEBGL · DEVICE OR BROWSER NOT SUPPORTED';
   return;
  }
  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(35,1,.1,100);camera.position.set(0,0,8.4);
- renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setClearColor(0,0);
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.0));renderer.setClearColor(0,0);
 
  const root=new THREE.Group();scene.add(root);
  // A continuous 3D bust mesh gives the hologram real facial volume; particles remain an overlay.
@@ -424,7 +424,7 @@ body{display:block!important;background-image:linear-gradient(rgba(35,100,112,.0
  orb(v4CharacterModel,0,-1.12,-.10,1.08,.43,.39,v4SkinMat,40);
 
  
- const count=18500,positions=new Float32Array(count*3),targets=new Float32Array(count*3),colors=new Float32Array(count*3);
+ const count=(matchMedia('(max-width: 760px)').matches?6200:8500),positions=new Float32Array(count*3),targets=new Float32Array(count*3),colors=new Float32Array(count*3);
  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(positions,3));geo.setAttribute('color',new THREE.BufferAttribute(colors,3));
  const material=new THREE.PointsMaterial({size:.023,vertexColors:true,transparent:true,opacity:.82,depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:true});
  root.add(new THREE.Points(geo,material));
@@ -660,7 +660,7 @@ body{display:block!important;background-image:linear-gradient(rgba(35,100,112,.0
  modeClassic.onclick=()=>{modeClassic.classList.add('active');modeNew.classList.remove('active');setMode('classic')};
  document.getElementById('mic').onclick=()=>{listening=!listening;speaking=false;setMode(listening?'listening':'new');document.getElementById('state').textContent=listening?'LISTENING FOR YOUR VOICE':'PRILINA IS STANDING BY'};
  document.getElementById('power').onclick=()=>{window.PrilinaHologram.stop();setMode('new');document.getElementById('state').textContent='HOLOGRAM LINK STANDBY'};
- function frame(now){requestAnimationFrame(frame);let t=now*.001;if(morph<1)morph=Math.min(1,morph+.095);if(voiceForm)root.rotation.y=Math.sin(t*.7)*.12+userAudioLevel*.35;
+ function frame(now){requestAnimationFrame(frame);let t=now*.001;if(morph<1)morph=Math.min(1,morph+.22);if(voiceForm)root.rotation.y=Math.sin(t*.7)*.10+userAudioLevel*.25;
   if(analyser&&audioData){analyser.getByteTimeDomainData(audioData);let sum=0;for(let i=0;i<audioData.length;i++){let q=(audioData[i]-128)/128;sum+=q*q}ttsLevel=clamp(Math.sqrt(sum/audioData.length)*5);if(ttsLevel>.025)speaking=true;else if(ttsLevel<.012)speaking=false}
   else if(!speaking)ttsLevel*=.82;
   if(speaking&&!analyser&&manualViseme==='sil')ttsLevel=Math.max(ttsLevel,.08+.10*(.5+.5*Math.sin(t*13)));
@@ -668,7 +668,7 @@ body{display:block!important;background-image:linear-gradient(rgba(35,100,112,.0
   headMotion.rotation.y=Math.sin(t*.34)*.055+Math.sin(t*.91)*.012;headMotion.rotation.x=Math.sin(t*.55)*.018+(speaking?Math.sin(t*3)*.008:0);headMotion.position.y=Math.sin(t*1.15)*.018;
   hairGroup.rotation.z=Math.sin(t*.72)*.025+Math.sin(t*1.31)*.009;hairGroup.rotation.x=Math.sin(t*.83)*.018;v4CharacterModel.rotation.y=Math.sin(t*.34)*.045;v4CharacterModel.rotation.z=Math.sin(t*.3)*.012;if(typeof v4HairGroup!=='undefined'){v4HairGroup.rotation.z=Math.sin(t*.72)*.012+Math.sin(t*1.1)*.006;v4HairGroup.rotation.x=Math.sin(t*.83)*.009;}
   const p=geo.attributes.position.array;
-  for(let i=0;i<count;i++){let k=i*3,f=morph,drift=Math.sin(t*1.15+i*.013)*.012,breath=Math.sin(t*1.25)*.025;const voicePulse=voiceForm?(1+userAudioLevel*.45+Math.sin(t*9+i*.03)*(.025+userAudioLevel*.06)):1;p[k]=(previous[k]+(targets[k]-previous[k])*f+drift)*voicePulse;const mouthLandmark=Math.abs(targets[k])<.205&&targets[k+1]>.055&&targets[k+1]<.22;const lipMotion=mouthLandmark?mouthParticleOpen*(.018+Math.sin(t*18)*.006):0;p[k+1]=(previous[k+1]+(targets[k+1]-previous[k+1])*f+breath+Math.sin(t+i*.02)*.008+lipMotion)*voicePulse;p[k+2]=(previous[k+2]+(targets[k+2]-previous[k+2])*f+Math.sin(t*1.4+i*.018)*.022)*voicePulse}
+  for(let i=0;i<count;i++){let k=i*3,f=morph,drift=Math.sin(t*1.15+i*.013)*.012,breath=Math.sin(t*1.25)*.025;const voicePulse=voiceForm?(1+userAudioLevel*.35+Math.sin(t*7+i*.03)*(.018+userAudioLevel*.04)):1;p[k]=(previous[k]+(targets[k]-previous[k])*f+drift)*voicePulse;const mouthLandmark=Math.abs(targets[k])<.205&&targets[k+1]>.055&&targets[k+1]<.22;const lipMotion=mouthLandmark?mouthParticleOpen*(.018+Math.sin(t*18)*.006):0;p[k+1]=(previous[k+1]+(targets[k+1]-previous[k+1])*f+breath+Math.sin(t+i*.02)*.008+lipMotion)*voicePulse;p[k+2]=(previous[k+2]+(targets[k+2]-previous[k+2])*f+Math.sin(t*1.4+i*.018)*.022)*voicePulse}
   geo.attributes.position.needsUpdate=true;root.rotation.y=Math.sin(t*.22)*.045;root.rotation.z=Math.sin(t*.3)*.012;renderer.render(scene,camera)
  }
  try {
