@@ -237,6 +237,11 @@ body{display:block!important;background-image:linear-gradient(rgba(35,100,112,.0
 @media(max-height:740px){.call-controls{min-height:112px!important}.mute-button,.end-button{width:64px!important;height:64px!important}.character-row{padding-bottom:7px!important}}
 @media(min-width:700px){.call-controls{gap:58px!important}.mute-button,.end-button{width:82px!important;height:82px!important}}
 
+
+/* Visible character fallback when WebGL cannot initialize */
+html.prilina-engine-fallback #prilinaOriginal{display:block!important;opacity:1!important;z-index:4!important}
+html.prilina-engine-fallback #avatar{display:none!important}
+html.prilina-engine-fallback #who{visibility:visible!important}
 </style>
 </head>
 <body>
