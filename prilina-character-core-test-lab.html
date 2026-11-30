@@ -291,6 +291,24 @@ body{display:block!important;background-image:linear-gradient(rgba(35,100,112,.0
 <div class="loading" id="loading">INITIALIZING HOLOGRAM MATRIX…</div></section>
  </main>
 </div>
+<script>
+ (() => {
+  const panel = document.getElementById('loading');
+  window.__prilinaBootTimer = setTimeout(() => {
+   if (window.PrilinaHologramReady) return;
+   panel.textContent = '3D ENGINE SLOW OR UNAVAILABLE · BASIC CONTROLS READY';
+   panel.classList.add('hide');
+   document.documentElement.classList.add('prilina-engine-fallback');
+  }, 10000);
+  window.addEventListener('error', () => {
+   if (!window.PrilinaHologramReady) {
+    panel.textContent = '3D ENGINE ERROR · BASIC CONTROLS READY';
+    panel.classList.add('hide');
+    document.documentElement.classList.add('prilina-engine-fallback');
+   }
+  }, true);
+ })();
+ </script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" onerror="this.onerror=null;this.src='https://unpkg.com/three@0.160.0/build/three.min.js'"></script>
 <script>
 (()=> {
@@ -674,8 +692,9 @@ body{display:block!important;background-image:linear-gradient(rgba(35,100,112,.0
  try {
   resize();
   requestAnimationFrame(frame);
-  loading.classList.add('hide');
   window.PrilinaHologramReady=true;
+  clearTimeout(window.__prilinaBootTimer);
+  loading.classList.add('hide');
   window.dispatchEvent(new CustomEvent('prilina-hologram-rendering'));
  } catch(error) {
   console.error('Prilina hologram startup failed:',error);
